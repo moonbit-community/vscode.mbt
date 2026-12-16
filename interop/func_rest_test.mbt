@@ -48,3 +48,14 @@ test "VSCode FuncNRest integration" {
     content="All FuncNRest types created successfully",
   )
 }
+
+///|
+test "Func1Rest preserves fixed and variadic arguments" {
+  let sum : @interop.Func1Rest[Int32, Int32, Int32] = @interop.Func1Rest::from((
+    initial,
+    xs,
+  ) => xs.fold(init=initial, (acc, x) => acc + x))
+  let call = sum.into()
+  assert_eq(call(10, []), 10)
+  assert_eq(call(10, [1, 2, 3]), 16)
+}

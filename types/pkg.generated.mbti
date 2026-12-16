@@ -3,6 +3,7 @@ package "illusory0x0/vscode/types"
 
 import {
   "illusory0x0/vscode/interop",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -15,10 +16,11 @@ pub let vscode : Vscode
 // Errors
 
 // Types and methods
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct AccessibilityInformation {
   label : String
   role : String?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct Authentication {
   onDidChangeSessions : Event[AuthenticationSessionsChangeEvent]
@@ -27,18 +29,20 @@ pub(all) struct Authentication {
   registerAuthenticationProvider : (String, String, AuthenticationProvider, AuthenticationProviderOptions?) -> Disposable
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct AuthenticationGetSessionOptions {
   clearSessionPreference : Bool?
   createIfNone : @interop.Union2[Bool, AuthenticationGetSessionPresentationOptions]?
   forceNewSession : @interop.Union3[Bool, AuthenticationGetSessionPresentationOptions, AuthenticationGetSessionPresentationOptions]?
   silent : Bool?
   account : AuthenticationSessionAccountInformation?
-} derive(Eq, Show, ToJson)
+}
 
 #alias(AuthenticationForceNewSessionOptions)
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct AuthenticationGetSessionPresentationOptions {
   detail : String?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct AuthenticationProvider {
   onDidChangeSessions : Event[AuthenticationProviderAuthenticationSessionsChangeEvent]
@@ -51,76 +55,89 @@ pub fn AuthenticationProvider::getSessions(Self, Array[String]?) -> @interop.Any
 pub fn AuthenticationProvider::removeSession(Self, String) -> @interop.Any
 pub impl Eq for AuthenticationProvider
 pub impl Show for AuthenticationProvider
-pub impl ToJson for AuthenticationProvider
+pub impl @json.ToJson for AuthenticationProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct AuthenticationProviderAuthenticationSessionsChangeEvent {
   added : Array[AuthenticationSession]?
   removed : Array[AuthenticationSession]?
   changed : Array[AuthenticationSession]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct AuthenticationProviderInformation {
   id : String
   label : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct AuthenticationProviderOptions {
   supportsMultipleAccounts : Bool?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct AuthenticationProviderSessionOptions {
   account : AuthenticationSessionAccountInformation?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct AuthenticationSession {
   id : String
   accessToken : String
   account : AuthenticationSessionAccountInformation
   scopes : Array[String]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct AuthenticationSessionAccountInformation {
   id : String
   label : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct AuthenticationSessionsChangeEvent {
   provider : AuthenticationProviderInformation
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct AutoClosingPair {
   mut open : String
   mut close : String
   mut notIn : Array[SyntaxTokenType]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct BranchCoverage {
   executionCount : Int32
   location : Location?
-} derive(Eq, Show, ToJson)
+}
 pub fn BranchCoverage::new(@interop.Any, @interop.Any?, String?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct Breakpoint {
   id : String
   enabled : Bool
   condition : String?
   hitCondition : String?
   logMessage : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn Breakpoint::new(Bool?, String?, String?, String?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct BreakpointsChangeEvent {
   added : Array[Breakpoint]
   removed : Array[Breakpoint]
   changed : Array[Breakpoint]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct CallHierarchyIncomingCall {
   from : CallHierarchyItem
   fromRanges : Array[Range]
-} derive(Eq, Show, ToJson)
+}
 pub fn CallHierarchyIncomingCall::new(CallHierarchyItem, Array[Range]) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct CallHierarchyItem {
   name : String
   kind : SymbolKind
@@ -130,13 +147,14 @@ pub struct CallHierarchyItem {
   range : Range
   selectionRange : Range
   data : @interop.Any?
-} derive(Eq, Show, ToJson)
+}
 pub fn CallHierarchyItem::new(SymbolKind, String, String, Uri, Range, Range) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct CallHierarchyOutgoingCall {
   to : CallHierarchyItem
   fromRanges : Array[Range]
-} derive(Eq, Show, ToJson)
+}
 pub fn CallHierarchyOutgoingCall::new(CallHierarchyItem, Array[Range]) -> Self
 
 pub(all) struct CallHierarchyProvider {
@@ -149,21 +167,24 @@ pub fn CallHierarchyProvider::provideCallHierarchyIncomingCalls(Self, @interop.A
 pub fn CallHierarchyProvider::provideCallHierarchyOutgoingCalls(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for CallHierarchyProvider
 pub impl Show for CallHierarchyProvider
-pub impl ToJson for CallHierarchyProvider
+pub impl @json.ToJson for CallHierarchyProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct CancellationError {
   name : String
   message : String
-} derive(Eq, Show, ToJson)
+}
 pub fn CancellationError::new() -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CancellationToken {
   isCancellationRequested : Bool
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct CancellationTokenSource {
   token : CancellationToken
-} derive(Eq, Show, ToJson)
+}
 pub fn CancellationTokenSource::cancel(Self) -> Unit
 pub fn CancellationTokenSource::dispose(Self) -> Unit
 pub fn CancellationTokenSource::new() -> Self
@@ -172,22 +193,25 @@ pub(all) struct Chat {
   createChatParticipant : (String, (ChatRequest, ChatContext, ChatResponseStream, CancellationToken) -> @interop.Union2[@interop.Union2[ChatResult, Unit], Thenable[@interop.Union2[ChatResult, Unit]]]) -> ChatParticipant
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ChatContext {
   history : Array[ChatRequestTurn]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ChatErrorDetails {
   message : String
   responseIsFiltered : Bool?
   responseIsIncomplete : Bool?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ChatFollowup {
   prompt : String
   label : String?
   tooltip : String?
   command : String?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct ChatFollowupProvider {
   provideFollowups : (ChatResult, ChatContext, CancellationToken) -> @interop.Union2[Array[ChatFollowup], Thenable[Array[ChatFollowup]]]
@@ -195,13 +219,15 @@ pub(all) struct ChatFollowupProvider {
 pub fn ChatFollowupProvider::provideFollowups(@interop.Any, @interop.Any, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for ChatFollowupProvider
 pub impl Show for ChatFollowupProvider
-pub impl ToJson for ChatFollowupProvider
+pub impl @json.ToJson for ChatFollowupProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ChatLanguageModelToolReference {
   name : String
   range : Array[Int32]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ChatParticipant {
   id : String
   iconPath : String?
@@ -211,7 +237,7 @@ pub(all) struct ChatParticipant {
   fullName : String?
   isSticky : Bool?
   sampleRequest : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn ChatParticipant::dispose(Self) -> Unit
 pub fn ChatParticipant::getFollowupProvider(Self) -> @interop.Any?
 pub fn ChatParticipant::getIconPath(Self) -> @interop.Any?
@@ -220,16 +246,19 @@ pub fn ChatParticipant::setFollowupProvider(Self, @interop.Any?) -> Unit
 pub fn ChatParticipant::setIconPath(Self, @interop.Any?) -> Unit
 pub fn ChatParticipant::setRequestHandler(Self, @interop.Any) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum ChatParticipantToolToken {
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ChatPromptReference {
   id : String
   range : Array[Int32]?
   modelDescription : String?
   value : @interop.Any
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ChatRequest {
   prompt : String
   command : String?
@@ -238,8 +267,9 @@ pub(all) struct ChatRequest {
   attempt : Int32
   enableCommandDetection : Bool
   model : LanguageModelChat
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ChatRequestTurn {
   prompt : String
   participant : String
@@ -247,49 +277,57 @@ pub struct ChatRequestTurn {
   location : Location?
   attempt : Int32
   enableCommandDetection : Bool
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ChatResponseAnchorPart {
   value : Uri
   title : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn ChatResponseAnchorPart::new(@interop.Any, String?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ChatResponseCommandButtonPart {
   value : Command
-} derive(Eq, Show, ToJson)
+}
 pub fn ChatResponseCommandButtonPart::new(Command) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ChatResponseFileTree {
   name : String
   children : Array[ChatResponseFileTree]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ChatResponseFileTreePart {
   value : Array[ChatResponseFileTree]
   baseUri : Uri
-} derive(Eq, Show, ToJson)
+}
 pub fn ChatResponseFileTreePart::new(@interop.Any, Uri) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ChatResponseMarkdownPart {
   value : MarkdownString
-} derive(Eq, Show, ToJson)
+}
 pub fn ChatResponseMarkdownPart::new(@interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ChatResponsePart {
   partType : String
   content : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ChatResponseProgressPart {
   value : String
-} derive(Eq, Show, ToJson)
+}
 pub fn ChatResponseProgressPart::new(String) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ChatResponseReferencePart {
   value : Uri
   iconPath : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn ChatResponseReferencePart::new(@interop.Any, @interop.Any?) -> @interop.Any
 
 #external
@@ -303,35 +341,41 @@ pub fn ChatResponseStream::push(Self, ChatResponsePart) -> Unit
 pub fn ChatResponseStream::reference_with_options(Self, @interop.Any, @interop.Union3[Uri, LightDarkIconPath, ThemeIcon]?) -> Unit
 pub impl Eq for ChatResponseStream
 pub impl Show for ChatResponseStream
-pub impl ToJson for ChatResponseStream
+pub impl @json.ToJson for ChatResponseStream
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ChatResponseTurn {
   response : Array[ChatResponsePart]
   result : ChatResult?
   participant : String
   command : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ChatResult {
   errorDetails : ChatErrorDetails?
   metadata : @interop.Any?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ChatResultFeedback {
   result : ChatResult
   kind : ChatResultFeedbackKind
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum ChatResultFeedbackKind {
   Unhelpful
   Helpful
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct Clipboard {
-} derive(Eq, Show, ToJson)
+}
 pub fn Clipboard::readText(Self) -> @interop.Any
 pub fn Clipboard::writeText(Self, String) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct CodeAction {
   mut title : String
   mut kind : CodeActionKind?
@@ -340,18 +384,20 @@ pub struct CodeAction {
   mut disabled : Bool?
   mut edit : WorkspaceEdit?
   mut command : Command?
-} derive(Eq, Show, ToJson)
+}
 pub fn CodeAction::new(String, CodeActionKind?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CodeActionContext {
   triggerKind : CodeActionTriggerKind
   diagnostics : Array[Diagnostic]
   only : CodeActionKind?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct CodeActionKind {
   value : String
-} derive(Eq, Show, ToJson)
+}
 pub fn CodeActionKind::append(Self, String) -> Self
 pub fn CodeActionKind::contains(Self, Self) -> Bool
 pub fn CodeActionKind::empty() -> Self
@@ -377,22 +423,25 @@ pub fn CodeActionProvider::provideCodeActions_with_selection(Self, TextDocument,
 pub fn CodeActionProvider::resolveCodeAction(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for CodeActionProvider
 pub impl Show for CodeActionProvider
-pub impl ToJson for CodeActionProvider
+pub impl @json.ToJson for CodeActionProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CodeActionProviderMetadata {
   providedCodeActionKinds : Array[CodeActionKind]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum CodeActionTriggerKind {
   Invoke
   Automatic
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct CodeLens {
   range : Range
   command : Command?
   isResolved : Bool
-} derive(Eq, Show, ToJson)
+}
 pub fn CodeLens::new(Range, Command?) -> Self
 
 pub(all) struct CodeLensProvider {
@@ -403,44 +452,50 @@ pub(all) struct CodeLensProvider {
 pub fn CodeLensProvider::provideCodeLenses(Self, TextDocument, CancellationToken) -> @interop.Any
 pub fn CodeLensProvider::resolveCodeLens(Self, @interop.Any, CancellationToken) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct Color {
   red : Double
   green : Double
   blue : Double
   alpha : Double
-} derive(Eq, Show, ToJson)
+}
 pub fn Color::new(Double, Double, Double, Double) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ColorInformation {
   range : Range
   color : Color
-} derive(Eq, Show, ToJson)
+}
 pub fn ColorInformation::new(Range, @interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ColorPresentation {
   label : String
   textEdit : TextEdit?
   additionalTextEdits : Array[TextEdit]?
-} derive(Eq, Show, ToJson)
+}
 pub fn ColorPresentation::new(String) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ColorTheme {
   kind : ColorThemeKind
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum ColorThemeKind {
   Light
   Dark
   HighContrast
   HighContrastLight
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct Command {
   mut title : String
   mut command : String
   mut tooltip : String?
   mut arguments : Array[@interop.Any]?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct Commands {
   registerCommand : (String, @interop.Func0Rest[@interop.Any, @interop.Any]) -> Disposable
@@ -449,6 +504,7 @@ pub(all) struct Commands {
   getCommands : (Bool?) -> Thenable[Array[String]]
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct Comment {
   mut body : String
   mut mode : CommentMode
@@ -458,52 +514,60 @@ pub(all) struct Comment {
   mut reactions : Array[CommentReaction]?
   mut label : String?
   mut timestamp : @interop.Any?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CommentAuthorInformation {
   mut name : String
   mut iconPath : Uri?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CommentController {
   id : String
   label : String
   options : CommentOptions?
   commentingRangeProvider : CommentingRangeProvider?
-} derive(Eq, Show, ToJson)
+}
 pub fn CommentController::dispose(Self) -> Unit
 pub fn CommentController::getCommentingRangeProvider(Self) -> @interop.Any?
 pub fn CommentController::getOptions(Self) -> @interop.Any?
 pub fn CommentController::setCommentingRangeProvider(Self, @interop.Any?) -> Unit
 pub fn CommentController::setOptions(Self, @interop.Any?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum CommentMode {
   Editing
   Preview
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CommentOptions {
   prompt : String?
   placeHolder : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CommentReaction {
   label : String
   iconPath : @interop.Union3[Uri, LightDarkIconPath, ThemeIcon]
   count : Int32
   authorHasReacted : Bool
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CommentReply {
   thread : CommentThread
   text : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CommentRule {
   mut lineComment : String?
   mut blockComment : (String, String)?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CommentThread {
   uri : Uri
   mut range : Range
@@ -513,7 +577,7 @@ pub(all) struct CommentThread {
   mut contextValue : String?
   mut label : String?
   mut state : CommentThreadState?
-} derive(Eq, Show, ToJson)
+}
 pub fn CommentThread::dispose(Self) -> Unit
 pub fn CommentThread::getCanReply(Self) -> Bool
 pub fn CommentThread::getCollapsibleState(Self) -> @interop.Any
@@ -526,15 +590,17 @@ pub fn CommentThread::setComments(Self, @interop.Any) -> Unit
 pub fn CommentThread::setContextValue(Self, String?) -> Unit
 pub fn CommentThread::setLabel(Self, String?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum CommentThreadCollapsibleState {
   Collapsed
   Expanded
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum CommentThreadState {
   Unresolved
   Resolved
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct CommentingRangeProvider {
   provideCommentingRanges : (TextDocument, CancellationToken) -> @interop.Union2[@interop.Union2[Array[Range], CommentingRanges], Thenable[@interop.Union2[Array[Range], CommentingRanges]]]
@@ -542,17 +608,20 @@ pub(all) struct CommentingRangeProvider {
 pub fn CommentingRangeProvider::provideCommentingRanges(Self, TextDocument, CancellationToken) -> @interop.Any
 pub impl Eq for CommentingRangeProvider
 pub impl Show for CommentingRangeProvider
-pub impl ToJson for CommentingRangeProvider
+pub impl @json.ToJson for CommentingRangeProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CommentingRanges {
   ranges : Array[Range]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CompletionContext {
   triggerKind : CompletionTriggerKind
   triggerCharacter : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct CompletionItem {
   mut label : @interop.Union2[String, CompletionItemLabel]
   mut kind : CompletionItemKind?
@@ -569,9 +638,10 @@ pub struct CompletionItem {
   mut textEdit : TextEdit?
   mut additionalTextEdits : Array[TextEdit]?
   mut command : Command?
-} derive(Eq, Show, ToJson)
+}
 pub fn CompletionItem::new(@interop.Union2[String, CompletionItemLabel], CompletionItemKind?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum CompletionItemKind {
   Text
   Method
@@ -600,13 +670,14 @@ pub(all) enum CompletionItemKind {
   TypeParameter
   User
   Issue
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CompletionItemLabel {
   label : String
   detail : String?
   description : String?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct CompletionItemProvider {
   provideCompletionItems : (TextDocument, Position, CancellationToken, CompletionContext) -> @interop.Union2[@interop.Union2[Array[CompletionItem], CompletionList], Thenable[@interop.Union2[Array[CompletionItem], CompletionList]]]
@@ -616,40 +687,45 @@ pub fn CompletionItemProvider::provideCompletionItems(Self, TextDocument, Positi
 pub fn CompletionItemProvider::resolveCompletionItem(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for CompletionItemProvider
 pub impl Show for CompletionItemProvider
-pub impl ToJson for CompletionItemProvider
+pub impl @json.ToJson for CompletionItemProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CompletionItemRange {
   inserting : Range
   replacing : Range
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum CompletionItemTag {
   Deprecated
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct CompletionList {
   isIncomplete : Bool?
   items : Array[CompletionItem]
-} derive(Eq, Show, ToJson)
+}
 pub fn CompletionList::new(Array[CompletionItem]?, Bool?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum CompletionTriggerKind {
   Invoke
   TriggerCharacter
   TriggerForIncompleteCompletions
-} derive(Eq, Show, ToJson)
+}
 
 #external
 pub(all) type ConfigurationChangeEvent
 pub fn ConfigurationChangeEvent::affectsConfiguration_with_options(Self, String, @interop.Union4[Uri, TextDocument, WorkspaceFolder, ConfigurationScopeObj]?) -> Bool
 pub impl Eq for ConfigurationChangeEvent
 pub impl Show for ConfigurationChangeEvent
-pub impl ToJson for ConfigurationChangeEvent
+pub impl @json.ToJson for ConfigurationChangeEvent
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ConfigurationScopeObj {
   uri : Uri?
   languageId : String
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) enum ConfigurationTarget {
   Global
@@ -657,35 +733,41 @@ pub(all) enum ConfigurationTarget {
   WorkspaceFolder
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CustomDocument {
   uri : Uri
-} derive(Eq, Show, ToJson)
+}
 pub fn CustomDocument::dispose(Self) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CustomDocumentBackup {
   id : String
-} derive(Eq, Show, ToJson)
+}
 pub fn CustomDocumentBackup::delete(Self) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CustomDocumentBackupContext {
   destination : Uri
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CustomDocumentContentChangeEvent {
   document : CustomDocument
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CustomDocumentEditEvent {
   document : CustomDocument
   label : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn CustomDocumentEditEvent::redo(Self) -> @interop.Any
 pub fn CustomDocumentEditEvent::undo(Self) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct CustomDocumentOpenContext {
   backupId : String?
   untitledDocumentData : FixedArray[Byte]?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct CustomEditorProvider {
   onDidChangeCustomDocument : Event[CustomDocumentEditEvent]?
@@ -702,14 +784,14 @@ pub fn CustomEditorProvider::saveCustomDocument(Self, @interop.Any, Cancellation
 pub fn CustomEditorProvider::saveCustomDocumentAs(Self, @interop.Any, Uri, CancellationToken) -> @interop.Any
 pub impl Eq for CustomEditorProvider
 pub impl Show for CustomEditorProvider
-pub impl ToJson for CustomEditorProvider
+pub impl @json.ToJson for CustomEditorProvider
 
 #external
 pub(all) type CustomExecution
 pub fn CustomExecution::new(@interop.Any) -> @interop.Any
 pub impl Eq for CustomExecution
 pub impl Show for CustomExecution
-pub impl ToJson for CustomExecution
+pub impl @json.ToJson for CustomExecution
 
 pub(all) struct CustomReadonlyEditorProvider {
   openCustomDocument : (Uri, CustomDocumentOpenContext, CancellationToken) -> Thenable[CustomDocument]
@@ -719,7 +801,7 @@ pub fn CustomReadonlyEditorProvider::openCustomDocument(Self, Uri, @interop.Any,
 pub fn CustomReadonlyEditorProvider::resolveCustomEditor(Self, @interop.Any, WebviewPanel, CancellationToken) -> @interop.Any
 pub impl Eq for CustomReadonlyEditorProvider
 pub impl Show for CustomReadonlyEditorProvider
-pub impl ToJson for CustomReadonlyEditorProvider
+pub impl @json.ToJson for CustomReadonlyEditorProvider
 
 pub(all) struct CustomTextEditorProvider {
   resolveCustomTextEditor : (TextDocument, WebviewPanel, CancellationToken) -> Thenable[Unit]
@@ -727,24 +809,27 @@ pub(all) struct CustomTextEditorProvider {
 pub fn CustomTextEditorProvider::resolveCustomTextEditor(Self, @interop.Any, WebviewPanel, CancellationToken) -> @interop.Any
 pub impl Eq for CustomTextEditorProvider
 pub impl Show for CustomTextEditorProvider
-pub impl ToJson for CustomTextEditorProvider
+pub impl @json.ToJson for CustomTextEditorProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DataTransfer {
   items : Array[DataTransferItem]
-} derive(Eq, Show, ToJson)
+}
 pub fn DataTransfer::forEach(Self, @interop.Any) -> Unit
 pub fn DataTransfer::get(Self, String) -> DataTransferItem?
 pub fn DataTransfer::set(Self, String, DataTransferItem) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DataTransferFile {
   name : String
   uri : Uri?
-} derive(Eq, Show, ToJson)
+}
 pub fn DataTransferFile::data(Self) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DataTransferItem {
   value : @interop.Any
-} derive(Eq, Show, ToJson)
+}
 pub fn DataTransferItem::asFile(Self) -> DataTransferFile?
 pub fn DataTransferItem::asString(Self) -> @interop.Any
 pub fn DataTransferItem::new(@interop.Any) -> @interop.Any
@@ -770,44 +855,52 @@ pub(all) struct Debug {
   asDebugSourceUri : (DebugProtocolSource, DebugSession?) -> Uri
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugAdapter {
-} derive(Eq, Show, ToJson)
+}
 pub fn DebugAdapter::handleMessage(Self, DebugProtocolMessage) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugAdapterDescriptorFactory {
-} derive(Eq, Show, ToJson)
+}
 pub fn DebugAdapterDescriptorFactory::createDebugAdapterDescriptor(Self, DebugSession, @interop.Any?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DebugAdapterExecutable {
   command : String
   args : Array[String]
   options : DebugAdapterExecutableOptions?
-} derive(Eq, Show, ToJson)
+}
 pub fn DebugAdapterExecutable::new(String, Array[String]?, @interop.Any?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugAdapterExecutableOptions {
   env : Map[String, String]?
   cwd : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DebugAdapterInlineImplementation {
   implementation : DebugAdapter
-} derive(Eq, Show, ToJson)
+}
 pub fn DebugAdapterInlineImplementation::new(@interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DebugAdapterNamedPipeServer {
   path : String
-} derive(Eq, Show, ToJson)
+}
 pub fn DebugAdapterNamedPipeServer::new(String) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DebugAdapterServer {
   port : Int32
   host : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn DebugAdapterServer::new(Int32, String?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugAdapterTracker {
-} derive(Eq, Show, ToJson)
+}
 pub fn DebugAdapterTracker::onDidSendMessage(Self, @interop.Any) -> Unit
 pub fn DebugAdapterTracker::onError(Self, Error) -> Unit
 pub fn DebugAdapterTracker::onExit(Self, Int32?, String?) -> Unit
@@ -815,15 +908,17 @@ pub fn DebugAdapterTracker::onWillReceiveMessage(Self, @interop.Any) -> Unit
 pub fn DebugAdapterTracker::onWillStartSession(Self) -> Unit
 pub fn DebugAdapterTracker::onWillStopSession(Self) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugAdapterTrackerFactory {
-} derive(Eq, Show, ToJson)
+}
 pub fn DebugAdapterTrackerFactory::createDebugAdapterTracker(Self, DebugSession) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugConfiguration {
   sessionType : String
   name : String
   request : String
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct DebugConfigurationProvider {
   provideDebugConfigurations : (WorkspaceFolder?, CancellationToken?) -> @interop.Union2[Array[DebugConfiguration], Thenable[Array[DebugConfiguration]]]
@@ -835,23 +930,26 @@ pub fn DebugConfigurationProvider::resolveDebugConfiguration(Self, @interop.Any?
 pub fn DebugConfigurationProvider::resolveDebugConfigurationWithSubstitutedVariables(Self, @interop.Any?, @interop.Any, CancellationToken?) -> @interop.Any
 pub impl Eq for DebugConfigurationProvider
 pub impl Show for DebugConfigurationProvider
-pub impl ToJson for DebugConfigurationProvider
+pub impl @json.ToJson for DebugConfigurationProvider
 
 pub(all) enum DebugConfigurationProviderTriggerKind {
   Initial
   Dynamic
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugConsole {
-} derive(Eq, Show, ToJson)
+}
 pub fn DebugConsole::append(Self, String) -> Unit
 pub fn DebugConsole::appendLine(Self, String) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum DebugConsoleMode {
   Separate
   MergeWithParent
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugProtocolBreakpoint {
   id : Int32?
   verified : Bool
@@ -861,8 +959,9 @@ pub(all) struct DebugProtocolBreakpoint {
   column : Int32?
   endLine : Int32?
   endColumn : Int32?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugProtocolMessage {
   id : Int32
   format : String
@@ -871,14 +970,16 @@ pub(all) struct DebugProtocolMessage {
   showUser : Bool?
   url : String?
   urlLabel : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugProtocolSource {
   name : String?
   path : String?
   sourceReference : Int32?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugSession {
   id : String
   sessionType : String
@@ -886,15 +987,17 @@ pub(all) struct DebugSession {
   mut name : String
   workspaceFolder : WorkspaceFolder?
   configuration : DebugConfiguration
-} derive(Eq, Show, ToJson)
+}
 pub fn DebugSession::customRequest_with_options(Self, String, @interop.Any?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugSessionCustomEvent {
   session : DebugSession
   event : String
   body : @interop.Any
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DebugSessionOptions {
   parentSession : DebugSession?
   lifecycleManagedByParent : Bool?
@@ -906,25 +1009,28 @@ pub(all) struct DebugSessionOptions {
   suppressDebugStatusbar : Bool?
   suppressDebugView : Bool?
   testRun : TestRun?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DebugStackFrame {
   id : String
   label : String
   thread : DebugThread
   source : DebugProtocolSource?
   range : Range
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DebugThread {
   id : String
   name : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DeclarationCoverage {
   executed : Int32
   location : Location
-} derive(Eq, Show, ToJson)
+}
 pub fn DeclarationCoverage::new(String, @interop.Any, @interop.Any) -> @interop.Any
 
 pub(all) struct DeclarationProvider {
@@ -933,26 +1039,30 @@ pub(all) struct DeclarationProvider {
 pub fn DeclarationProvider::provideDeclaration(Self, TextDocument, Position, CancellationToken) -> @interop.Any
 pub impl Eq for DeclarationProvider
 pub impl Show for DeclarationProvider
-pub impl ToJson for DeclarationProvider
+pub impl @json.ToJson for DeclarationProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DecorationInstanceRenderOptions {
   before : ThemableDecorationAttachmentRenderOptions?
   after : ThemableDecorationAttachmentRenderOptions?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DecorationOptions {
   mut range : Range
   mut hoverMessage : @interop.Union3[MarkdownString, @interop.Union2[String, MarkedStringObject], Array[@interop.Union2[MarkdownString, @interop.Union2[String, MarkedStringObject]]]]?
   mut renderOptions : DecorationInstanceRenderOptions?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum DecorationRangeBehavior {
   OpenOpen
   ClosedClosed
   OpenClosed
   ClosedOpen
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DecorationRenderOptions {
   mut isWholeLine : Bool?
   mut rangeBehavior : DecorationRangeBehavior?
@@ -981,7 +1091,7 @@ pub(all) struct DecorationRenderOptions {
   mut cursor : String?
   mut before : ThemableDecorationAttachmentRenderOptions?
   mut after : ThemableDecorationAttachmentRenderOptions?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct DefinitionProvider {
   provideDefinition : (TextDocument, Position, CancellationToken) -> @interop.Union2[@interop.Union2[@interop.Union2[Location, Array[Location]], Array[LocationLink]], Thenable[@interop.Union2[@interop.Union2[Location, Array[Location]], Array[LocationLink]]]]
@@ -989,8 +1099,9 @@ pub(all) struct DefinitionProvider {
 pub fn DefinitionProvider::provideDefinition(Self, TextDocument, Position, CancellationToken) -> @interop.Any
 pub impl Eq for DefinitionProvider
 pub impl Show for DefinitionProvider
-pub impl ToJson for DefinitionProvider
+pub impl @json.ToJson for DefinitionProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct Diagnostic {
   range : Range
   message : String
@@ -999,21 +1110,24 @@ pub struct Diagnostic {
   code : @interop.Union3[String, Int32, DiagnosticCode]?
   tags : Array[DiagnosticTag]?
   relatedInformation : Array[DiagnosticRelatedInformation]?
-} derive(Eq, Show, ToJson)
+}
 pub fn Diagnostic::new(Range, String, DiagnosticSeverity?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DiagnosticChangeEvent {
   uris : Array[Uri]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DiagnosticCode {
   value : @interop.Union2[String, Int32]
   target : Uri
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DiagnosticCollection {
   name : String
-} derive(Eq, Show, ToJson)
+}
 pub fn DiagnosticCollection::clear(Self) -> Unit
 pub fn DiagnosticCollection::delete(Self, Uri) -> Unit
 pub fn DiagnosticCollection::dispose(Self) -> Unit
@@ -1023,23 +1137,26 @@ pub fn DiagnosticCollection::has(Self, Uri) -> Bool
 pub fn DiagnosticCollection::set(Self, Uri, @interop.Any) -> Unit
 pub fn DiagnosticCollection::set_entries(Self, @interop.Any?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DiagnosticRelatedInformation {
   location : Location
   message : String
-} derive(Eq, Show, ToJson)
+}
 pub fn DiagnosticRelatedInformation::new(Location, String) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum DiagnosticSeverity {
   Error
   Warning
   Information
   Hint
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum DiagnosticTag {
   Unnecessary
   Deprecated
-} derive(Eq, Show, ToJson)
+}
 
 #external
 pub(all) type Disposable
@@ -1048,12 +1165,13 @@ pub fn Disposable::from(@interop.Any) -> Self
 pub fn Disposable::new(@interop.Any) -> Self
 pub impl Eq for Disposable
 pub impl Show for Disposable
-pub impl ToJson for Disposable
+pub impl @json.ToJson for Disposable
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DocumentColorContext {
   document : TextDocument
   range : Range
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct DocumentColorProvider {
   provideDocumentColors : (TextDocument, CancellationToken) -> @interop.Union2[Array[ColorInformation], Thenable[Array[ColorInformation]]]
@@ -1063,14 +1181,15 @@ pub fn DocumentColorProvider::provideColorPresentations(Self, @interop.Any, @int
 pub fn DocumentColorProvider::provideDocumentColors(Self, TextDocument, CancellationToken) -> @interop.Any
 pub impl Eq for DocumentColorProvider
 pub impl Show for DocumentColorProvider
-pub impl ToJson for DocumentColorProvider
+pub impl @json.ToJson for DocumentColorProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DocumentDropEdit {
   title : String?
   kind : DocumentDropOrPasteEditKind?
   insertText : String
   additionalEdit : WorkspaceEdit?
-} derive(Eq, Show, ToJson)
+}
 pub fn DocumentDropEdit::new(@interop.Any, String?, @interop.Any?) -> @interop.Any
 
 pub(all) struct DocumentDropEditProvider {
@@ -1079,25 +1198,28 @@ pub(all) struct DocumentDropEditProvider {
 pub fn DocumentDropEditProvider::provideDocumentDropEdits(Self, TextDocument, Position, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for DocumentDropEditProvider
 pub impl Show for DocumentDropEditProvider
-pub impl ToJson for DocumentDropEditProvider
+pub impl @json.ToJson for DocumentDropEditProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DocumentDropEditProviderMetadata {
   providedDropEditKinds : Array[DocumentDropOrPasteEditKind]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DocumentDropOrPasteEditKind {
   value : String
-} derive(Eq, Show, ToJson)
+}
 pub fn DocumentDropOrPasteEditKind::append(Self, Array[String]) -> Self
 pub fn DocumentDropOrPasteEditKind::contains(Self, Self) -> Bool
 pub fn DocumentDropOrPasteEditKind::intersects(Self, Self) -> Bool
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DocumentFilter {
   language : String?
   notebookType : String?
   scheme : String?
   pattern : @interop.Union2[String, RelativePattern]?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct DocumentFormattingEditProvider {
   provideDocumentFormattingEdits : (TextDocument, FormattingOptions, CancellationToken) -> @interop.Union2[Array[TextEdit], Thenable[Array[TextEdit]]]
@@ -1105,19 +1227,21 @@ pub(all) struct DocumentFormattingEditProvider {
 pub fn DocumentFormattingEditProvider::provideDocumentFormattingEdits(Self, TextDocument, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for DocumentFormattingEditProvider
 pub impl Show for DocumentFormattingEditProvider
-pub impl ToJson for DocumentFormattingEditProvider
+pub impl @json.ToJson for DocumentFormattingEditProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DocumentHighlight {
   range : Range
   kind : DocumentHighlightKind?
-} derive(Eq, Show, ToJson)
+}
 pub fn DocumentHighlight::new(Range, DocumentHighlightKind?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum DocumentHighlightKind {
   Text
   Read
   Write
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct DocumentHighlightProvider {
   provideDocumentHighlights : (TextDocument, Position, CancellationToken) -> @interop.Union2[Array[DocumentHighlight], Thenable[Array[DocumentHighlight]]]
@@ -1125,13 +1249,14 @@ pub(all) struct DocumentHighlightProvider {
 pub fn DocumentHighlightProvider::provideDocumentHighlights(Self, TextDocument, Position, CancellationToken) -> @interop.Any
 pub impl Eq for DocumentHighlightProvider
 pub impl Show for DocumentHighlightProvider
-pub impl ToJson for DocumentHighlightProvider
+pub impl @json.ToJson for DocumentHighlightProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DocumentLink {
   range : Range
   target : Uri?
   tooltip : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn DocumentLink::new(Range, Uri?) -> Self
 
 pub(all) struct DocumentLinkProvider {
@@ -1142,20 +1267,22 @@ pub fn DocumentLinkProvider::provideDocumentLinks(Self, TextDocument, Cancellati
 pub fn DocumentLinkProvider::resolveDocumentLink(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for DocumentLinkProvider
 pub impl Show for DocumentLinkProvider
-pub impl ToJson for DocumentLinkProvider
+pub impl @json.ToJson for DocumentLinkProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DocumentPasteEdit {
   title : String
   kind : DocumentDropOrPasteEditKind?
   insertText : String
   additionalEdit : WorkspaceEdit?
-} derive(Eq, Show, ToJson)
+}
 pub fn DocumentPasteEdit::new(@interop.Any, String, @interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DocumentPasteEditContext {
   only : DocumentDropOrPasteEditKind?
   triggerKind : DocumentPasteTriggerKind
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct DocumentPasteEditProvider {
   prepareDocumentPaste : (TextDocument, Array[Range], DataTransfer, CancellationToken) -> @interop.Union2[Unit, Thenable[Unit]]
@@ -1165,16 +1292,18 @@ pub fn DocumentPasteEditProvider::prepareDocumentPaste(Self, TextDocument, @inte
 pub fn DocumentPasteEditProvider::provideDocumentPasteEdits(Self, TextDocument, @interop.Any, @interop.Any, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for DocumentPasteEditProvider
 pub impl Show for DocumentPasteEditProvider
-pub impl ToJson for DocumentPasteEditProvider
+pub impl @json.ToJson for DocumentPasteEditProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DocumentPasteProviderMetadata {
   providedPasteEditKinds : Array[DocumentDropOrPasteEditKind]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum DocumentPasteTriggerKind {
   Automatic
   PasteAs
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct DocumentRangeFormattingEditProvider {
   provideDocumentRangeFormattingEdits : (TextDocument, Range, FormattingOptions, CancellationToken) -> @interop.Union2[Array[TextEdit], Thenable[Array[TextEdit]]]
@@ -1182,7 +1311,7 @@ pub(all) struct DocumentRangeFormattingEditProvider {
 pub fn DocumentRangeFormattingEditProvider::provideDocumentRangeFormattingEdits(Self, TextDocument, Range, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for DocumentRangeFormattingEditProvider
 pub impl Show for DocumentRangeFormattingEditProvider
-pub impl ToJson for DocumentRangeFormattingEditProvider
+pub impl @json.ToJson for DocumentRangeFormattingEditProvider
 
 pub(all) struct DocumentRangeSemanticTokensProvider {
   provideDocumentRangeSemanticTokens : (TextDocument, Range, CancellationToken) -> @interop.Union2[SemanticTokens, Thenable[SemanticTokens]]
@@ -1190,7 +1319,7 @@ pub(all) struct DocumentRangeSemanticTokensProvider {
 pub fn DocumentRangeSemanticTokensProvider::provideDocumentRangeSemanticTokens(Self, TextDocument, Range, CancellationToken) -> @interop.Any
 pub impl Eq for DocumentRangeSemanticTokensProvider
 pub impl Show for DocumentRangeSemanticTokensProvider
-pub impl ToJson for DocumentRangeSemanticTokensProvider
+pub impl @json.ToJson for DocumentRangeSemanticTokensProvider
 
 pub(all) struct DocumentSemanticTokensProvider {
   onDidChangeSemanticTokens : Event[Unit]?
@@ -1201,8 +1330,9 @@ pub fn DocumentSemanticTokensProvider::provideDocumentSemanticTokens(Self, TextD
 pub fn DocumentSemanticTokensProvider::provideDocumentSemanticTokensEdits(Self, TextDocument, String, CancellationToken) -> @interop.Any
 pub impl Eq for DocumentSemanticTokensProvider
 pub impl Show for DocumentSemanticTokensProvider
-pub impl ToJson for DocumentSemanticTokensProvider
+pub impl @json.ToJson for DocumentSemanticTokensProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct DocumentSymbol {
   name : String
   detail : String
@@ -1211,7 +1341,7 @@ pub struct DocumentSymbol {
   range : Range
   selectionRange : Range
   children : Array[DocumentSymbol]
-} derive(Eq, Show, ToJson)
+}
 pub fn DocumentSymbol::new(String, String, SymbolKind, Range, Range) -> Self
 
 pub(all) struct DocumentSymbolProvider {
@@ -1220,22 +1350,25 @@ pub(all) struct DocumentSymbolProvider {
 pub fn DocumentSymbolProvider::provideDocumentSymbols(Self, TextDocument, CancellationToken) -> @interop.Any
 pub impl Eq for DocumentSymbolProvider
 pub impl Show for DocumentSymbolProvider
-pub impl ToJson for DocumentSymbolProvider
+pub impl @json.ToJson for DocumentSymbolProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct DocumentSymbolProviderMetadata {
   label : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum EndOfLine {
   LF
   CRLF
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct EnterAction {
   mut indentAction : IndentAction
   mut appendText : String?
   mut removeText : Int32?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct Env {
   appName : String
@@ -1260,10 +1393,11 @@ pub(all) struct Env {
   asExternalUri : (Uri) -> Thenable[Uri]
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct EnvironmentVariableCollection {
   mut persistent : Bool
   mut description : @interop.Union2[String, MarkdownString]?
-} derive(Eq, Show, ToJson)
+}
 pub fn EnvironmentVariableCollection::append(Self, String, String) -> Unit
 pub fn EnvironmentVariableCollection::clear(Self) -> Unit
 pub fn EnvironmentVariableCollection::delete(Self, String) -> Unit
@@ -1273,30 +1407,35 @@ pub fn EnvironmentVariableCollection::getKeys(Self) -> Array[String]
 pub fn EnvironmentVariableCollection::prepend(Self, String, String) -> Unit
 pub fn EnvironmentVariableCollection::replace(Self, String, String) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct EnvironmentVariableMutator {
   mutatorType : EnvironmentVariableMutatorType
   value : String
   options : EnvironmentVariableMutatorOptions?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct EnvironmentVariableMutatorOptions {
   applyAtProcessCreation : Bool?
   applyAtShellIntegration : Bool?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum EnvironmentVariableMutatorType {
   Replace
   Append
   Prepend
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct EnvironmentVariableScope {
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct EvaluatableExpression {
   range : Range
   expression : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn EvaluatableExpression::new(Range, String?) -> @interop.Any
 
 pub(all) struct EvaluatableExpressionProvider {
@@ -1305,21 +1444,23 @@ pub(all) struct EvaluatableExpressionProvider {
 pub fn EvaluatableExpressionProvider::provideEvaluatableExpression(Self, TextDocument, Position, CancellationToken) -> @interop.Any
 pub impl Eq for EvaluatableExpressionProvider
 pub impl Show for EvaluatableExpressionProvider
-pub impl ToJson for EvaluatableExpressionProvider
+pub impl @json.ToJson for EvaluatableExpressionProvider
 
 #external
 pub(all) type Event[T]
 pub impl[T] Eq for Event[T]
 pub impl[T] Show for Event[T]
-pub impl[T] ToJson for Event[T]
+pub impl[T] @json.ToJson for Event[T]
 
+#derive(Eq, Show, @json.ToJson)
 pub struct EventEmitter[T] {
   event : Event[T]
-} derive(Eq, Show, ToJson)
+}
 pub fn EventEmitter::dispose(Self[@interop.Any]) -> Unit
 pub fn EventEmitter::fire(Self[@interop.Any], @interop.Any) -> Unit
 pub fn EventEmitter::new() -> Self[@interop.Any]
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct Extension {
   id : String
   extensionUri : Uri
@@ -1328,7 +1469,7 @@ pub(all) struct Extension {
   packageJSON : @interop.Any
   mut extensionKind : ExtensionKind
   exports : @interop.Any?
-} derive(Eq, Show, ToJson)
+}
 pub fn Extension::activate(Self) -> @interop.Any
 pub fn Extension::getExports(Self) -> @interop.Any
 pub fn Extension::getExtensionKind(Self) -> @interop.Any
@@ -1336,6 +1477,7 @@ pub fn Extension::getExtensionPath(Self) -> String
 pub fn Extension::getIsActive(Self) -> Bool
 pub fn Extension::getPackageJSON(Self) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ExtensionContext {
   subscriptions : Array[Disposable]
   workspaceState : Memento
@@ -1353,33 +1495,37 @@ pub(all) struct ExtensionContext {
   logPath : String
   extensionMode : ExtensionMode
   extension : Extension
-} derive(Eq, Show, ToJson)
+}
 pub fn ExtensionContext::asAbsolutePath(Self, String) -> String
 pub fn ExtensionContext::dispose(Self) -> @interop.Any
 pub fn ExtensionContext::setKeysForSync(Self, @interop.Any) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ExtensionHost {
   kind : ExtensionKind
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum ExtensionKind {
   UI
   Workspace
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum ExtensionMode {
   Production
   Development
   Test
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ExtensionTerminalOptions {
   name : String
   pty : Pseudoterminal
   location : TerminalLocation?
   iconPath : @interop.Union3[Uri, LightDarkIconPath, ThemeIcon]?
   color : ThemeColor?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct Extensions {
   all : Array[Extension]
@@ -1387,37 +1533,42 @@ pub(all) struct Extensions {
   getExtension : (String) -> Extension?
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileChangeEvent {
   changeType : FileChangeType
   uri : Uri
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum FileChangeType {
   Changed
   Created
   Deleted
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct FileCoverage {
   uri : Uri
   mut statementCoverage : TestCoverageCount
   mut branchCoverage : TestCoverageCount?
   mut declarationCoverage : TestCoverageCount?
   mut includesTests : Array[TestItem]?
-} derive(Eq, Show, ToJson)
+}
 pub fn FileCoverage::fromDetails(Uri, @interop.Any) -> @interop.Any
 pub fn FileCoverage::new(Uri, @interop.Any, @interop.Any?, @interop.Any?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileCreateEvent {
   files : Array[Uri]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct FileDecoration {
   badge : String?
   tooltip : String?
   color : ThemeColor?
   propagate : Bool?
-} derive(Eq, Show, ToJson)
+}
 pub fn FileDecoration::new(String?, String?, @interop.Any?) -> @interop.Any
 
 pub(all) struct FileDecorationProvider {
@@ -1427,32 +1578,37 @@ pub(all) struct FileDecorationProvider {
 pub fn FileDecorationProvider::provideFileDecoration(Self, Uri, CancellationToken) -> @interop.Any
 pub impl Eq for FileDecorationProvider
 pub impl Show for FileDecorationProvider
-pub impl ToJson for FileDecorationProvider
+pub impl @json.ToJson for FileDecorationProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileDeleteEvent {
   files : Array[Uri]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum FilePermission {
   Readonly
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileRenameEntry {
   oldUri : Uri
   newUri : Uri
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileRenameEvent {
   files : Array[FileRenameEntry]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileStat {
   fileType : FileType
   ctime : Int32
   mtime : Int32
   size : Int32
   permissions : FilePermission?
-} derive(Eq, Show, ToJson)
+}
 
 #external
 pub(all) type FileSystem
@@ -1467,13 +1623,14 @@ pub fn FileSystem::stat(Self, Uri) -> @interop.Any
 pub fn FileSystem::writeFile(Self, Uri, FixedArray[Byte]) -> @interop.Any
 pub impl Eq for FileSystem
 pub impl Show for FileSystem
-pub impl ToJson for FileSystem
+pub impl @json.ToJson for FileSystem
 
+#derive(Eq, Show, @json.ToJson)
 pub struct FileSystemError {
   name : String
   message : String
   code : String
-} derive(Eq, Show, ToJson)
+}
 pub fn FileSystemError::file_exists(@interop.Union2[String, Uri]) -> Self
 pub fn FileSystemError::file_is_a_directory(@interop.Union2[String, Uri]?) -> Self
 pub fn FileSystemError::file_not_a_directory(@interop.Union2[String, Uri]?) -> Self
@@ -1482,9 +1639,10 @@ pub fn FileSystemError::new(@interop.Any?) -> @interop.Any
 pub fn FileSystemError::no_permissions(@interop.Union2[String, Uri]?) -> Self
 pub fn FileSystemError::unavailable(@interop.Union2[String, Uri]?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileSystemProvider {
   onDidChangeFile : Event[Array[FileChangeEvent]]
-} derive(Eq, Show, ToJson)
+}
 pub fn FileSystemProvider::copy(Self, Uri, Uri, @interop.Any) -> @interop.Any
 pub fn FileSystemProvider::createDirectory(Self, Uri) -> @interop.Any
 pub fn FileSystemProvider::delete(Self, Uri, @interop.Any) -> @interop.Any
@@ -1493,11 +1651,13 @@ pub fn FileSystemProvider::rename(Self, Uri, Uri, @interop.Any) -> @interop.Any
 pub fn FileSystemProvider::stat(Self, Uri) -> @interop.Any
 pub fn FileSystemProvider::writeFile(Self, Uri, @interop.Any, @interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileSystemProviderOptions {
   isCaseSensitive : Bool?
   isReadonly : Bool?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileSystemWatcher {
   ignoreCreateEvents : Bool
   ignoreChangeEvents : Bool
@@ -1505,53 +1665,60 @@ pub(all) struct FileSystemWatcher {
   onDidCreate : Event[Uri]
   onDidChange : Event[Uri]
   onDidDelete : Event[Uri]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum FileType {
   Unknown
   File
   Directory
   SymbolicLink
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileWillCreateEvent {
   token : CancellationToken
   files : Array[Uri]
-} derive(Eq, Show, ToJson)
+}
 pub fn FileWillCreateEvent::waitUntil_for_Any(Self, Thenable[@interop.Any]) -> Unit
 pub fn FileWillCreateEvent::waitUntil_for_WorkspaceEdit(Self, Thenable[WorkspaceEdit]) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileWillDeleteEvent {
   token : CancellationToken
   files : Array[Uri]
-} derive(Eq, Show, ToJson)
+}
 pub fn FileWillDeleteEvent::waitUntil_for_Any(Self, Thenable[@interop.Any]) -> Unit
 pub fn FileWillDeleteEvent::waitUntil_for_WorkspaceEdit(Self, Thenable[WorkspaceEdit]) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FileWillRenameEvent {
   token : CancellationToken
   files : Array[FileRenameEntry]
-} derive(Eq, Show, ToJson)
+}
 pub fn FileWillRenameEvent::waitUntil_for_Any(Self, Thenable[@interop.Any]) -> Unit
 pub fn FileWillRenameEvent::waitUntil_for_WorkspaceEdit(Self, Thenable[WorkspaceEdit]) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FoldingContext {
   maxRanges : Int32
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct FoldingRange {
   start : Int32
   end : Int32
   kind : FoldingRangeKind?
   collapsedText : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn FoldingRange::new(Int32, Int32, FoldingRangeKind?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum FoldingRangeKind {
   Comment
   Imports
   Region
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct FoldingRangeProvider {
   onDidChangeFoldingRanges : Event[Unit]?
@@ -1559,11 +1726,13 @@ pub(all) struct FoldingRangeProvider {
 }
 pub fn FoldingRangeProvider::provideFoldingRanges(Self, TextDocument, @interop.Any, CancellationToken) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct FormattingOptions {
   tabSize : Int32
   insertSpaces : Bool
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct FunctionBreakpoint {
   id : String
   enabled : Bool
@@ -1571,19 +1740,21 @@ pub struct FunctionBreakpoint {
   hitCondition : String?
   logMessage : String?
   functionName : String
-} derive(Eq, Show, ToJson)
+}
 pub fn FunctionBreakpoint::new(String, Bool?, String?, String?, String?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct GlobalEnvironmentVariableCollection {
   persistent : Bool
   description : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn GlobalEnvironmentVariableCollection::getScoped(Self, EnvironmentVariableScope) -> EnvironmentVariableCollection
 
+#derive(Eq, Show, @json.ToJson)
 pub struct Hover {
   contents : Array[@interop.Union2[MarkdownString, @interop.Union2[String, MarkedStringObject]]]
   range : Range?
-} derive(Eq, Show, ToJson)
+}
 pub fn Hover::new(@interop.Union3[MarkdownString, @interop.Union2[String, MarkedStringObject], Array[@interop.Union2[MarkdownString, @interop.Union2[String, MarkedStringObject]]]], Range?) -> Self
 
 pub(all) struct HoverProvider {
@@ -1592,7 +1763,7 @@ pub(all) struct HoverProvider {
 pub fn HoverProvider::provideHover(Self, TextDocument, Position, CancellationToken) -> @interop.Any
 pub impl Eq for HoverProvider
 pub impl Show for HoverProvider
-pub impl ToJson for HoverProvider
+pub impl @json.ToJson for HoverProvider
 
 pub(all) struct ImplementationProvider {
   provideImplementation : (TextDocument, Position, CancellationToken) -> @interop.Union2[@interop.Union2[@interop.Union2[Location, Array[Location]], Array[LocationLink]], Thenable[@interop.Union2[@interop.Union2[Location, Array[Location]], Array[LocationLink]]]]
@@ -1600,22 +1771,25 @@ pub(all) struct ImplementationProvider {
 pub fn ImplementationProvider::provideImplementation(Self, TextDocument, Position, CancellationToken) -> @interop.Any
 pub impl Eq for ImplementationProvider
 pub impl Show for ImplementationProvider
-pub impl ToJson for ImplementationProvider
+pub impl @json.ToJson for ImplementationProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum IndentAction {
   None
   Indent
   IndentOutdent
   Outdent
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct IndentationRule {
   decreaseIndentPattern : RegExp
   increaseIndentPattern : RegExp
   indentNextLinePattern : RegExp?
   unIndentedLinePattern : RegExp?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct InlayHint {
   position : Position
   label : @interop.Union2[String, Array[InlayHintLabelPart]]
@@ -1624,20 +1798,22 @@ pub struct InlayHint {
   textEdits : Array[TextEdit]?
   paddingLeft : Bool?
   paddingRight : Bool?
-} derive(Eq, Show, ToJson)
+}
 pub fn InlayHint::new(Position, @interop.Union2[String, Array[InlayHintLabelPart]], InlayHintKind?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum InlayHintKind {
   Type
   Parameter
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct InlayHintLabelPart {
   value : String
   tooltip : String?
   location : Location?
   command : Command?
-} derive(Eq, Show, ToJson)
+}
 pub fn InlayHintLabelPart::new(String) -> Self
 
 pub(all) struct InlayHintsProvider {
@@ -1649,19 +1825,21 @@ pub fn InlayHintsProvider::provideInlayHints(Self, TextDocument, Range, Cancella
 pub fn InlayHintsProvider::resolveInlayHint(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for InlayHintsProvider
 pub impl Show for InlayHintsProvider
-pub impl ToJson for InlayHintsProvider
+pub impl @json.ToJson for InlayHintsProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct InlineCompletionContext {
   triggerKind : InlineCompletionTriggerKind
   selectedCompletionInfo : SelectedCompletionInfo?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct InlineCompletionItem {
   insertText : String
   filterText : String?
   range : Range?
   command : Command?
-} derive(Eq, Show, ToJson)
+}
 pub fn InlineCompletionItem::new(@interop.Union2[String, SnippetString], Range?, Command?) -> Self
 
 pub(all) struct InlineCompletionItemProvider {
@@ -1670,40 +1848,46 @@ pub(all) struct InlineCompletionItemProvider {
 pub fn InlineCompletionItemProvider::provideInlineCompletionItems(Self, TextDocument, Position, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for InlineCompletionItemProvider
 pub impl Show for InlineCompletionItemProvider
-pub impl ToJson for InlineCompletionItemProvider
+pub impl @json.ToJson for InlineCompletionItemProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct InlineCompletionList {
   items : Array[InlineCompletionItem]
-} derive(Eq, Show, ToJson)
+}
 pub fn InlineCompletionList::new(Array[InlineCompletionItem]) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum InlineCompletionTriggerKind {
   Invoke
   Automatic
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct InlineValueContext {
   frameId : Int32
   stoppedLocation : Range
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct InlineValueEvaluatableExpression {
   range : Range
   expression : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn InlineValueEvaluatableExpression::new(Range, String?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct InlineValueText {
   range : Range
   text : String
-} derive(Eq, Show, ToJson)
+}
 pub fn InlineValueText::new(Range, String) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct InlineValueVariableLookup {
   range : Range
   variableName : String?
   caseSensitiveLookup : Bool
-} derive(Eq, Show, ToJson)
+}
 pub fn InlineValueVariableLookup::new(Range, String?, Bool?) -> @interop.Any
 
 pub(all) struct InlineValuesProvider {
@@ -1713,8 +1897,9 @@ pub(all) struct InlineValuesProvider {
 pub fn InlineValuesProvider::provideInlineValues(Self, TextDocument, Range, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for InlineValuesProvider
 pub impl Show for InlineValuesProvider
-pub impl ToJson for InlineValuesProvider
+pub impl @json.ToJson for InlineValuesProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct InputBox {
   mut title : String?
   mut step : Int32?
@@ -1728,7 +1913,7 @@ pub(all) struct InputBox {
   mut password : Bool
   mut prompt : String?
   mut validationMessage : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn InputBox::getValue(Self) -> String
 pub fn InputBox::onDidAccept(Self) -> @interop.Any
 pub fn InputBox::onDidChangeValue(Self, String) -> @interop.Any
@@ -1738,6 +1923,7 @@ pub fn InputBox::setPrompt(Self, String) -> Unit
 pub fn InputBox::setValidationMessage(Self, @interop.Any) -> Unit
 pub fn InputBox::setValue(Self, String) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct InputBoxOptions {
   title : String?
   value : String?
@@ -1746,7 +1932,7 @@ pub(all) struct InputBoxOptions {
   placeHolder : String?
   password : Bool?
   ignoreFocusOut : Bool?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct InputBoxValidationMessage {
   message : String
@@ -1765,6 +1951,7 @@ pub(all) struct L10N {
   t : @interop.Func1Rest[String, @interop.Any, String]
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageConfiguration {
   mut comments : CommentRule?
   mut brackets : Array[(String, String)]?
@@ -1772,13 +1959,15 @@ pub(all) struct LanguageConfiguration {
   mut indentationRules : IndentationRule?
   mut onEnterRules : Array[OnEnterRule]?
   mut autoClosingPairs : Array[AutoClosingPair]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelAccessInformation {
   onDidChange : Event[Unit]
-} derive(Eq, Show, ToJson)
+}
 pub fn LanguageModelAccessInformation::canSendRequest(Self, LanguageModelChat) -> Bool?
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelChat {
   name : String
   id : String
@@ -1786,8 +1975,9 @@ pub(all) struct LanguageModelChat {
   family : String
   version : String
   maxInputTokens : Int32?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelChatInformation {
   id : String
   name : String
@@ -1796,20 +1986,22 @@ pub(all) struct LanguageModelChatInformation {
   version : String
   maxInputTokens : Int32?
   targetModels : Array[LanguageModelChatSelector]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct LanguageModelChatMessage {
   role : LanguageModelChatMessageRole
   content : Array[String]
-} derive(Eq, Show, ToJson)
+}
 pub fn LanguageModelChatMessage::assistant(@interop.Union2[String, Array[@interop.Union2[LanguageModelTextPart, LanguageModelToolResultPart]]], String?) -> Self
 pub fn LanguageModelChatMessage::new(@interop.Any, @interop.Any, String?) -> @interop.Any
 pub fn LanguageModelChatMessage::user(@interop.Union2[String, Array[@interop.Union2[LanguageModelTextPart, LanguageModelToolResultPart]]], String?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum LanguageModelChatMessageRole {
   User
   Assistant
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct LanguageModelChatProvider {
   onDidChangeLanguageModelChatInformation : Event[Unit]?
@@ -1820,111 +2012,130 @@ pub(all) struct LanguageModelChatProvider {
 pub fn LanguageModelChatProvider::provideChatResponse(Self, @interop.Any, @interop.Any, @interop.Any, CancellationToken) -> @interop.Any
 pub fn LanguageModelChatProvider::provideTokenCount(Self, @interop.Any, @interop.Any, CancellationToken) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelChatRequestMessage {
   role : LanguageModelChatMessageRole
   content : Array[String]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelChatRequestOptions {
   justification : String?
   modelOptions : @interop.Any?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelChatResponse {
   stream : Array[String]
   text : Array[String]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelChatSelector {
   vendor : String?
   family : String?
   version : String?
   id : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelChatTool {
   name : String
   description : String
   parametersSchema : @interop.Any?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum LanguageModelChatToolMode {
   Auto
   Required
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct LanguageModelError {
   message : String
   code : String
-} derive(Eq, Show, ToJson)
+}
 pub fn LanguageModelError::blocked(String?) -> Self
 pub fn LanguageModelError::no_permissions(String?) -> Self
 pub fn LanguageModelError::not_found(String?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct LanguageModelPromptTsxPart {
   value : @interop.Any
-} derive(Eq, Show, ToJson)
+}
 pub fn LanguageModelPromptTsxPart::new(@interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct LanguageModelTextPart {
   value : String
-} derive(Eq, Show, ToJson)
+}
 pub fn LanguageModelTextPart::new(String) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelTool {
   name : String
   description : String
-} derive(Eq, Show, ToJson)
+}
 pub fn LanguageModelTool::getInvoke(Self) -> @interop.Any
 pub fn LanguageModelTool::getPrepareInvocation(Self) -> @interop.Any?
 pub fn LanguageModelTool::setInvoke(Self, @interop.Any) -> Unit
 pub fn LanguageModelTool::setPrepareInvocation(Self, @interop.Any?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub struct LanguageModelToolCallPart {
   callId : String
   name : String
   input : @interop.Any
-} derive(Eq, Show, ToJson)
+}
 pub fn LanguageModelToolCallPart::new(String, String, @interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelToolConfirmationMessages {
   title : String
   message : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelToolInformation {
   name : String
   description : String
   parametersSchema : @interop.Any?
   tags : Array[String]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelToolInvocationOptions {
   toolInvocationToken : String?
   input : @interop.Any
   tokenizationOptions : LanguageModelToolTokenizationOptions?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelToolInvocationPrepareOptions {
   input : @interop.Any
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct LanguageModelToolResult {
   content : Array[LanguageModelTextPart]
-} derive(Eq, Show, ToJson)
+}
 pub fn LanguageModelToolResult::new(@interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct LanguageModelToolResultPart {
   callId : String
   content : Array[LanguageModelTextPart]
-} derive(Eq, Show, ToJson)
+}
 pub fn LanguageModelToolResultPart::new(String, @interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageModelToolTokenizationOptions {
   tokenBudget : Int32
-} derive(Eq, Show, ToJson)
+}
 pub fn LanguageModelToolTokenizationOptions::countTokens_with_options(Self, String, CancellationToken?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LanguageStatusItem {
   id : String
   name : String
@@ -1935,7 +2146,7 @@ pub(all) struct LanguageStatusItem {
   busy : Bool
   command : Command?
   accessibilityInformation : AccessibilityInformation?
-} derive(Eq, Show, ToJson)
+}
 pub fn LanguageStatusItem::dispose(Self) -> Unit
 pub fn LanguageStatusItem::getAccessibilityInformation(Self) -> @interop.Any?
 pub fn LanguageStatusItem::getBusy(Self) -> Bool
@@ -1952,11 +2163,12 @@ pub fn LanguageStatusItem::setName(Self, String?) -> Unit
 pub fn LanguageStatusItem::setSeverity(Self, @interop.Any) -> Unit
 pub fn LanguageStatusItem::setText(Self, String) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum LanguageStatusSeverity {
   Information
   Warning
   Error
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct Languages {
   getLanguages : () -> Thenable[Array[String]]
@@ -1997,10 +2209,11 @@ pub(all) struct Languages {
   onDidChangeDiagnostics : Event[DiagnosticChangeEvent]
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LightDarkIconPath {
   light : Uri
   dark : Uri
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct LinkedEditingRangeProvider {
   provideLinkedEditingRanges : (TextDocument, Position, CancellationToken) -> @interop.Union2[LinkedEditingRanges, Thenable[LinkedEditingRanges]]
@@ -2008,12 +2221,13 @@ pub(all) struct LinkedEditingRangeProvider {
 pub fn LinkedEditingRangeProvider::provideLinkedEditingRanges(Self, TextDocument, Position, CancellationToken) -> @interop.Any
 pub impl Eq for LinkedEditingRangeProvider
 pub impl Show for LinkedEditingRangeProvider
-pub impl ToJson for LinkedEditingRangeProvider
+pub impl @json.ToJson for LinkedEditingRangeProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct LinkedEditingRanges {
   ranges : Array[Range]
   wordPattern : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn LinkedEditingRanges::new(@interop.Any, @interop.Any?) -> @interop.Any
 
 pub(all) struct Lm {
@@ -2026,20 +2240,23 @@ pub(all) struct Lm {
   registerLanguageModelChatProvider : (String, LanguageModelChatProvider) -> Disposable
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub struct Location {
   uri : Uri
   range : Range
-} derive(Eq, Show, ToJson)
+}
 pub fn Location::new(Uri, @interop.Any) -> Self
 
 #alias(DefinitionLink)
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LocationLink {
   mut originSelectionRange : Range?
   mut targetUri : Uri
   mut targetRange : Range
   mut targetSelectionRange : Range?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum LogLevel {
   Off
   Trace
@@ -2047,40 +2264,44 @@ pub(all) enum LogLevel {
   Info
   Warning
   Error
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct LogOutputChannel {
   name : String
   logLevel : LogLevel
-} derive(Eq, Show, ToJson)
+}
 pub fn LogOutputChannel::debug(Self, String, Array[String]) -> Unit
 pub fn LogOutputChannel::error(Self, @interop.Any, Array[String]) -> Unit
 pub fn LogOutputChannel::info(Self, String, Array[String]) -> Unit
 pub fn LogOutputChannel::trace(Self, String, Array[String]) -> Unit
 pub fn LogOutputChannel::warn(Self, String, Array[String]) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub struct MarkdownString {
   value : String
   isTrusted : Bool?
   supportThemeIcons : Bool?
   supportHtml : Bool?
   baseUri : Uri?
-} derive(Eq, Show, ToJson)
+}
 pub fn MarkdownString::appendCodeblock_with_options(Self, String, String?) -> Self
 pub fn MarkdownString::appendMarkdown(Self, String) -> Self
 pub fn MarkdownString::appendText(Self, String) -> Self
 pub fn MarkdownString::new(String?, Bool?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct MarkedStringObject {
   language : String
   value : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct McpHttpServerDefinition {
   command : String
   args : Array[String]?
   env : Map[String, String]?
-} derive(Eq, Show, ToJson)
+}
 pub fn McpHttpServerDefinition::new(String, Uri, @interop.Any?, String?) -> @interop.Any
 
 pub(all) struct McpServerDefinitionProvider {
@@ -2091,13 +2312,14 @@ pub fn McpServerDefinitionProvider::provideMcpServerDefinitions(Self, Cancellati
 pub fn McpServerDefinitionProvider::resolveMcpServerDefinition(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for McpServerDefinitionProvider
 pub impl Show for McpServerDefinitionProvider
-pub impl ToJson for McpServerDefinitionProvider
+pub impl @json.ToJson for McpServerDefinitionProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct McpStdioServerDefinition {
   command : String
   args : Array[String]?
   env : Map[String, String]?
-} derive(Eq, Show, ToJson)
+}
 pub fn McpStdioServerDefinition::new(String, String, Array[String]?, @interop.Any?, String?) -> @interop.Any
 
 #external
@@ -2106,18 +2328,20 @@ pub fn Memento::keys(Self) -> Array[String]
 pub fn Memento::update(Self, String, @interop.Any) -> @interop.Any
 pub impl Eq for Memento
 pub impl Show for Memento
-pub impl ToJson for Memento
+pub impl @json.ToJson for Memento
 
 pub(all) struct MessageItem {
   title : String
   isCloseAffordance : Bool?
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct MessageOptions {
   mut modal : Bool?
   mut detail : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookCell {
   index : Int32
   kind : NotebookCellKind
@@ -2125,7 +2349,7 @@ pub(all) struct NotebookCell {
   outputs : Array[NotebookCellOutput]
   metadata : @interop.Any
   executionSummary : NotebookCellExecutionSummary?
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookCell::getExecutionSummary(@interop.Any) -> @interop.Any?
 pub fn NotebookCell::getMetadata(@interop.Any) -> @interop.Any
 pub fn NotebookCell::getOutputs(@interop.Any) -> @interop.Any
@@ -2133,6 +2357,7 @@ pub fn NotebookCell::setExecutionSummary(@interop.Any, @interop.Any?) -> Unit
 pub fn NotebookCell::setMetadata(@interop.Any, @interop.Any) -> Unit
 pub fn NotebookCell::setOutputs(@interop.Any, @interop.Any) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub struct NotebookCellData {
   kind : NotebookCellKind
   value : String
@@ -2140,44 +2365,50 @@ pub struct NotebookCellData {
   outputs : Array[NotebookCellOutput]?
   metadata : @interop.Any?
   executionSummary : NotebookCellExecutionSummary?
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookCellData::new(@interop.Any, String, String) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookCellExecution {
   cell : NotebookCell
   token : CancellationToken
   mut executionOrder : Int32?
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookCellExecution::clearOutput_with_options(Self, NotebookCell?) -> @interop.Any
 pub fn NotebookCellExecution::end_with_options(Self, Bool?, Int32?) -> Unit
 pub fn NotebookCellExecution::start_with_options(Self, Int32?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookCellExecutionSummary {
   executionOrder : Int32?
   success : Bool?
   timing : NotebookCellExecutionTiming?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookCellExecutionTiming {
   startTime : Int32
   endTime : Int32
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum NotebookCellKind {
   Markup
   Code
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct NotebookCellOutput {
   items : Array[NotebookCellOutputItem]
   metadata : @interop.Any?
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookCellOutput::new(@interop.Any, @interop.Any?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct NotebookCellOutputItem {
   mime : String
   data : Array[Int32]
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookCellOutputItem::error(@interop.Any) -> @interop.Any
 pub fn NotebookCellOutputItem::json(@interop.Any, String?) -> @interop.Any
 pub fn NotebookCellOutputItem::new(@interop.Any, String) -> @interop.Any
@@ -2185,11 +2416,13 @@ pub fn NotebookCellOutputItem::stderr(String) -> @interop.Any
 pub fn NotebookCellOutputItem::stdout(String) -> @interop.Any
 pub fn NotebookCellOutputItem::text(String, String?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum NotebookCellStatusBarAlignment {
   Left
   Right
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct NotebookCellStatusBarItem {
   text : String
   alignment : NotebookCellStatusBarAlignment
@@ -2197,7 +2430,7 @@ pub struct NotebookCellStatusBarItem {
   command : String?
   tooltip : String?
   accessibilityInformation : AccessibilityInformation?
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookCellStatusBarItem::new(String, @interop.Any) -> @interop.Any
 
 pub(all) struct NotebookCellStatusBarItemProvider {
@@ -2207,8 +2440,9 @@ pub(all) struct NotebookCellStatusBarItemProvider {
 pub fn NotebookCellStatusBarItemProvider::provideCellStatusBarItems(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for NotebookCellStatusBarItemProvider
 pub impl Show for NotebookCellStatusBarItemProvider
-pub impl ToJson for NotebookCellStatusBarItemProvider
+pub impl @json.ToJson for NotebookCellStatusBarItemProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookController {
   id : String
   notebookType : String
@@ -2217,7 +2451,7 @@ pub(all) struct NotebookController {
   description : String?
   detail : String?
   supportsExecutionOrder : Bool?
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookController::createNotebookCellExecution(Self, NotebookCell) -> NotebookCellExecution
 pub fn NotebookController::dispose(Self) -> Unit
 pub fn NotebookController::getDescription(Self) -> String?
@@ -2234,12 +2468,14 @@ pub(all) enum NotebookControllerAffinity {
   Preferred
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub struct NotebookData {
   cells : Array[NotebookCellData]
   metadata : Map[String, @interop.Any]?
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookData::new(@interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookDocument {
   uri : Uri
   notebookType : String
@@ -2249,53 +2485,60 @@ pub(all) struct NotebookDocument {
   isClosed : Bool
   metadata : @interop.Any
   cellCount : Int32
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookDocument::cellAt(Self, Int32) -> NotebookCell
 pub fn NotebookDocument::getCells_with_options(Self, NotebookRange?) -> Array[NotebookCell]
 pub fn NotebookDocument::save(Self) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookDocumentCellChange {
   document : TextDocument?
   metadata : @interop.Any?
   outputs : Array[NotebookCellOutput]?
   executionSummary : NotebookCellExecutionSummary?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookDocumentChangeEvent {
   notebook : NotebookDocument
   metadata : Map[String, @interop.Any]?
   cellChanges : Array[NotebookDocumentCellChange]
   contentChanges : Array[NotebookDocumentContentChange]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookDocumentContentChange {
   range : NotebookRange
   addedCells : Array[NotebookCell]
   removedCells : Array[NotebookCell]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookDocumentContentOptions {
   transientOutputs : Bool?
   transientCellMetadata : Map[String, Bool]?
   transientDocumentMetadata : Map[String, Bool]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookDocumentShowOptions {
   viewColumn : ViewColumn?
   preserveFocus : Bool?
   preview : Bool?
   selections : Array[NotebookRange]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookDocumentWillSaveEvent {
   notebook : NotebookDocument
   reason : TextDocumentSaveReason
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookDocumentWillSaveEvent::waitUntil_for_Any(Self, Thenable[@interop.Any]) -> Unit
 pub fn NotebookDocumentWillSaveEvent::waitUntil_for_WorkspaceEdit(Self, Thenable[WorkspaceEdit]) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub struct NotebookEdit {
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookEdit::deleteCells(@interop.Any) -> @interop.Any
 pub fn NotebookEdit::insertCells(Int32, @interop.Any) -> @interop.Any
 pub fn NotebookEdit::new(@interop.Any, @interop.Any) -> @interop.Any
@@ -2303,13 +2546,14 @@ pub fn NotebookEdit::replaceCells(@interop.Any, @interop.Any) -> @interop.Any
 pub fn NotebookEdit::updateCellMetadata(Int32, @interop.Any) -> @interop.Any
 pub fn NotebookEdit::updateNotebookMetadata(@interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookEditor {
   notebook : NotebookDocument
   selection : NotebookRange
   selections : Array[NotebookRange]
   visibleRanges : Array[NotebookRange]
   viewColumn : ViewColumn?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) enum NotebookEditorRevealType {
   Default
@@ -2318,29 +2562,34 @@ pub(all) enum NotebookEditorRevealType {
   AtTop
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookEditorSelectionChangeEvent {
   notebookEditor : NotebookEditor
   selections : Array[NotebookRange]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookEditorVisibleRangesChangeEvent {
   notebookEditor : NotebookEditor
   visibleRanges : Array[NotebookRange]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct NotebookRange {
   start : Int32
   end : Int32
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookRange::new(Int32, Int32) -> Self
 pub fn NotebookRange::withChange(@interop.Any, @interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookRendererMessaging {
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookRendererMessaging::postMessage_with_options(Self, @interop.Any, NotebookEditor?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct NotebookSerializer {
-} derive(Eq, Show, ToJson)
+}
 pub fn NotebookSerializer::deserializeNotebook(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub fn NotebookSerializer::serializeNotebook(Self, @interop.Any, CancellationToken) -> @interop.Any
 
@@ -2350,12 +2599,13 @@ pub(all) struct Notebooks {
   createRendererMessaging : (String) -> NotebookRendererMessaging
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct OnEnterRule {
   mut beforeText : RegExp
   mut afterText : RegExp?
   mut previousLineText : RegExp?
   mut action : EnterAction
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct OnTypeFormattingEditProvider {
   provideOnTypeFormattingEdits : (TextDocument, Position, String, FormattingOptions, CancellationToken) -> @interop.Union2[Array[TextEdit], Thenable[Array[TextEdit]]]
@@ -2363,8 +2613,9 @@ pub(all) struct OnTypeFormattingEditProvider {
 pub fn OnTypeFormattingEditProvider::provideOnTypeFormattingEdits(Self, TextDocument, Position, String, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for OnTypeFormattingEditProvider
 pub impl Show for OnTypeFormattingEditProvider
-pub impl ToJson for OnTypeFormattingEditProvider
+pub impl @json.ToJson for OnTypeFormattingEditProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct OpenDialogOptions {
   mut defaultUri : Uri?
   openLabel : String?
@@ -2373,11 +2624,12 @@ pub(all) struct OpenDialogOptions {
   canSelectMany : Bool?
   filters : Map[String, Array[String]]?
   title : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct OutputChannel {
   name : String
-} derive(Eq, Show, ToJson)
+}
 pub fn OutputChannel::append(Self, String) -> Unit
 pub fn OutputChannel::appendLine(Self, String) -> Unit
 pub fn OutputChannel::clear(Self) -> Unit
@@ -2387,27 +2639,31 @@ pub fn OutputChannel::replace(Self, String) -> Unit
 pub fn OutputChannel::show_with_column(Self, ViewColumn?, Bool?) -> Unit
 pub fn OutputChannel::show_with_options(Self, Bool?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum OverviewRulerLane {
   Left
   Center
   Right
   Full
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ParameterInformation {
   label : String
   documentation : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn ParameterInformation::new(@interop.Union2[String, (Int32, Int32)], @interop.Union2[String, MarkdownString]?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct PasteContext {
   triggerKind : DocumentPasteTriggerKind
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct Position {
   line : Int32
   character : Int32
-} derive(Eq, Show, ToJson)
+}
 pub fn Position::compareTo(Self, Self) -> Int32
 pub fn Position::isAfter(Self, Self) -> Bool
 pub fn Position::isAfterOrEqual(Self, Self) -> Bool
@@ -2420,27 +2676,31 @@ pub fn Position::translate_with_options(Self, Int32?, Int32?) -> Self
 pub fn Position::with_change(Self, @interop.Any) -> Self
 pub fn Position::with_with_options(Self, Int32?, Int32?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct PrepareLanguageModelChatModelOptions {
   justification : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct PreparedToolInvocation {
   invocationMessage : @interop.Union2[String, MarkdownString]?
   confirmationMessages : LanguageModelToolConfirmationMessages?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ProcessExecution {
   process : String
   args : Array[String]?
   options : ProcessExecutionOptions?
-} derive(Eq, Show, ToJson)
+}
 pub fn ProcessExecution::new(String, @interop.Any?) -> @interop.Any
 pub fn ProcessExecution::new_with_args(String, Array[String], @interop.Any?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ProcessExecutionOptions {
   cwd : String?
   env : Array[String]?
-} derive(Eq, Show, ToJson)
+}
 
 #external
 pub(all) type Progress[T]
@@ -2448,32 +2708,36 @@ pub fn Progress::report(Self[@interop.Any], @interop.Any) -> Unit
 pub fn Progress::reportWithIncrement(Self[@interop.Any], @interop.Any, Int32) -> Unit
 pub impl[T] Eq for Progress[T]
 pub impl[T] Show for Progress[T]
-pub impl[T] ToJson for Progress[T]
+pub impl[T] @json.ToJson for Progress[T]
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum ProgressLocation {
   SourceControl
   Window
   Notification
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ProgressOptions {
   location : ProgressLocation
   title : String?
   cancellable : Bool?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ProvideLanguageModelChatResponseOptions {
   modelOptions : Map[String, @interop.Any]?
   tools : Array[LanguageModelChatTool]?
   toolMode : LanguageModelChatToolMode
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct Pseudoterminal {
   onDidWrite : Event[String]
   onDidOverrideDimensions : Event[TerminalDimensions?]?
   onDidClose : Event[@interop.Union2[Unit, Int32]?]?
   onDidChangeName : Event[String]?
-} derive(Eq, Show, ToJson)
+}
 pub fn Pseudoterminal::close(Self) -> Unit
 pub fn Pseudoterminal::getName(Self) -> String?
 pub fn Pseudoterminal::handleInput(Self, String) -> Unit
@@ -2487,8 +2751,9 @@ pub(all) struct QuickDiffProvider {
 pub fn QuickDiffProvider::provideOriginalResource(Self, Uri, CancellationToken) -> @interop.Any
 pub impl Eq for QuickDiffProvider
 pub impl Show for QuickDiffProvider
-pub impl ToJson for QuickDiffProvider
+pub impl @json.ToJson for QuickDiffProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct QuickInput {
   mut title : String?
   mut step : Int32?
@@ -2496,22 +2761,24 @@ pub(all) struct QuickInput {
   mut enabled : Bool
   mut busy : Bool
   mut ignoreFocusOut : Bool
-} derive(Eq, Show, ToJson)
+}
 pub fn QuickInput::dispose(Self) -> Unit
 pub fn QuickInput::hide(Self) -> Unit
 pub fn QuickInput::show(Self) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct QuickInputButton {
   iconPath : @interop.Union3[Uri, LightDarkIconPath, ThemeIcon]
   tooltip : String?
-} derive(Eq, Show, ToJson)
+}
 
 #external
 pub(all) type QuickInputButtons
 pub impl Eq for QuickInputButtons
 pub impl Show for QuickInputButtons
-pub impl ToJson for QuickInputButtons
+pub impl @json.ToJson for QuickInputButtons
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct QuickPick {
   mut title : String?
   mut step : Int32?
@@ -2527,7 +2794,7 @@ pub(all) struct QuickPick {
   mut matchOnDetail : Bool
   mut activeItems : Array[QuickPickItem]
   mut selectedItems : Array[QuickPickItem]
-} derive(Eq, Show, ToJson)
+}
 pub fn QuickPick::getActiveItems(Self) -> @interop.Any
 pub fn QuickPick::getCanSelectMany(Self) -> Bool
 pub fn QuickPick::getItems(Self) -> @interop.Any
@@ -2540,6 +2807,7 @@ pub fn QuickPick::setMatchOnDescription(Self, Bool) -> Unit
 pub fn QuickPick::setMatchOnDetail(Self, Bool) -> Unit
 pub fn QuickPick::setSelectedItems(Self, @interop.Any) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct QuickPickItem {
   mut label : String
   mut kind : QuickPickItemKind?
@@ -2549,18 +2817,21 @@ pub(all) struct QuickPickItem {
   mut picked : Bool?
   mut alwaysShow : Bool?
   mut buttons : Array[QuickInputButton]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct QuickPickItemButtonEvent {
   button : QuickInputButton
   item : QuickPickItem
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum QuickPickItemKind {
   Separator
   Default
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct QuickPickOptions {
   title : String?
   matchOnDescription : Bool?
@@ -2568,15 +2839,16 @@ pub(all) struct QuickPickOptions {
   placeHolder : String?
   ignoreFocusOut : Bool?
   canPickMany : Bool?
-} derive(Eq, Show, ToJson)
+}
 pub fn QuickPickOptions::onDidSelectItem(Self, @interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct Range {
   start : Position
   end : Position
   mut isEmpty : Bool
   mut isSingleLine : Bool
-} derive(Eq, Show, ToJson)
+}
 pub fn Range::contains(Self, @interop.Any) -> Bool
 pub fn Range::intersection(Self, Self) -> Self?
 pub fn Range::isEqual(Self, Self) -> Bool
@@ -2586,9 +2858,10 @@ pub fn Range::union(Self, Self) -> Self
 pub fn Range::with_change(Self, @interop.Any) -> Self
 pub fn Range::with_with_options(Self, Position?, Position?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ReferenceContext {
   includeDeclaration : Bool
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct ReferenceProvider {
   provideReferences : (TextDocument, Position, ReferenceContext, CancellationToken) -> @interop.Union2[Array[Location], Thenable[Array[Location]]]
@@ -2596,19 +2869,20 @@ pub(all) struct ReferenceProvider {
 pub fn ReferenceProvider::provideReferences(Self, TextDocument, Position, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for ReferenceProvider
 pub impl Show for ReferenceProvider
-pub impl ToJson for ReferenceProvider
+pub impl @json.ToJson for ReferenceProvider
 
 #external
 pub(all) type RegExp
 pub impl Eq for RegExp
 pub impl Show for RegExp
-pub impl ToJson for RegExp
+pub impl @json.ToJson for RegExp
 
+#derive(Eq, Show, @json.ToJson)
 pub struct RelativePattern {
   baseUri : Uri
   base : String
   pattern : String
-} derive(Eq, Show, ToJson)
+}
 pub fn RelativePattern::new(@interop.Union3[WorkspaceFolder, Uri, String], String) -> Self
 
 pub(all) struct RenameProvider {
@@ -2619,45 +2893,52 @@ pub fn RenameProvider::prepareRename(Self, TextDocument, Position, CancellationT
 pub fn RenameProvider::provideRenameEdits(Self, TextDocument, Position, String, CancellationToken) -> @interop.Any
 pub impl Eq for RenameProvider
 pub impl Show for RenameProvider
-pub impl ToJson for RenameProvider
+pub impl @json.ToJson for RenameProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct RenameProviderPrepareResult {
   range : Range
   placeholder : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct RunOptions {
   reevaluateOnRerun : Bool?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SaveDialogOptions {
   mut defaultUri : Uri?
   mut saveLabel : String?
   mut filters : Map[String, Array[String]]?
   mut title : String?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct Scm {
   inputBox : SourceControlInputBox
   createSourceControl : (String, String, Uri?) -> SourceControl
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SecretStorage {
   onDidChange : Event[SecretStorageChangeEvent]
-} derive(Eq, Show, ToJson)
+}
 pub fn SecretStorage::delete(Self, String) -> @interop.Any
 pub fn SecretStorage::get(Self, String) -> @interop.Any?
 pub fn SecretStorage::store(Self, String, String) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SecretStorageChangeEvent {
   key : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SelectedCompletionInfo {
   range : Range
   text : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct Selection {
   anchor : Position
   active : Position
@@ -2666,14 +2947,15 @@ pub struct Selection {
   isReversed : Bool
   mut isEmpty : Bool
   mut isSingleLine : Bool
-} derive(Eq, Show, ToJson)
+}
 pub fn Selection::new(Position, Position) -> Self
 pub fn Selection::new_with_lines(Int32, Int32, Int32, Int32) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct SelectionRange {
   range : Range
   parent : SelectionRange?
-} derive(Eq, Show, ToJson)
+}
 pub fn SelectionRange::new(Range, Self?) -> Self
 
 pub(all) struct SelectionRangeProvider {
@@ -2682,12 +2964,13 @@ pub(all) struct SelectionRangeProvider {
 pub fn SelectionRangeProvider::provideSelectionRanges(Self, TextDocument, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for SelectionRangeProvider
 pub impl Show for SelectionRangeProvider
-pub impl ToJson for SelectionRangeProvider
+pub impl @json.ToJson for SelectionRangeProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct SemanticTokens {
   resultId : String?
   data : Array[Int32]
-} derive(Eq, Show, ToJson)
+}
 pub fn SemanticTokens::new(Array[Int32], String?) -> Self
 
 #external
@@ -2698,76 +2981,87 @@ pub fn SemanticTokensBuilder::push(Self, Int32, Int32, Int32, Int32, Int32?) -> 
 pub fn SemanticTokensBuilder::push_with_range(Self, Range, String, Array[String]?) -> Unit
 pub impl Eq for SemanticTokensBuilder
 pub impl Show for SemanticTokensBuilder
-pub impl ToJson for SemanticTokensBuilder
+pub impl @json.ToJson for SemanticTokensBuilder
 
+#derive(Eq, Show, @json.ToJson)
 pub struct SemanticTokensEdit {
   start : Int32
   deleteCount : Int32
   data : Array[Int32]?
-} derive(Eq, Show, ToJson)
+}
 pub fn SemanticTokensEdit::new(Int32, Int32, Array[Int32]?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct SemanticTokensEdits {
   resultId : String?
   edits : Array[SemanticTokensEdit]
-} derive(Eq, Show, ToJson)
+}
 pub fn SemanticTokensEdits::new(Array[SemanticTokensEdit], String?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct SemanticTokensLegend {
   tokenTypes : Array[String]
   tokenModifiers : Array[String]
-} derive(Eq, Show, ToJson)
+}
 pub fn SemanticTokensLegend::new(Array[String], Array[String]?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ShellExecution {
   commandLine : String
   options : ShellExecutionOptions?
-} derive(Eq, Show, ToJson)
+}
 pub fn ShellExecution::new(String, @interop.Any?) -> @interop.Any
 pub fn ShellExecution::new_with_args(@interop.Any, @interop.Any, @interop.Any?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ShellExecutionOptions {
   executable : String?
   shellArgs : Array[String]?
   shellQuoting : ShellQuoting?
   cwd : String?
   env : Array[String]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ShellIntegration {
   cwd : Uri?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ShellQuotedString {
   value : String
   quoting : ShellQuoting
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum ShellQuoting {
   Escape
   Strong
   Weak
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ShellQuotingOptions {
   escape : String?
   strong : String?
   weak : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct SignatureHelp {
   signatures : Array[SignatureInformation]
   activeSignature : Int32
   activeParameter : Int32
-} derive(Eq, Show, ToJson)
+}
 pub fn SignatureHelp::new() -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SignatureHelpContext {
   triggerKind : SignatureHelpTriggerKind
   triggerCharacter : String?
   isRetrigger : Bool
   activeSignatureHelp : SignatureHelp?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct SignatureHelpProvider {
   provideSignatureHelp : (TextDocument, Position, CancellationToken, SignatureHelpContext) -> @interop.Union2[SignatureHelp, Thenable[SignatureHelp]]
@@ -2775,30 +3069,34 @@ pub(all) struct SignatureHelpProvider {
 pub fn SignatureHelpProvider::provideSignatureHelp(Self, TextDocument, Position, CancellationToken, @interop.Any) -> @interop.Any
 pub impl Eq for SignatureHelpProvider
 pub impl Show for SignatureHelpProvider
-pub impl ToJson for SignatureHelpProvider
+pub impl @json.ToJson for SignatureHelpProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SignatureHelpProviderMetadata {
   triggerCharacters : Array[String]
   retriggerCharacters : Array[String]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum SignatureHelpTriggerKind {
   Invoke
   TriggerCharacter
   ContentChange
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct SignatureInformation {
   label : String
   documentation : String?
   parameters : Array[ParameterInformation]
   activeParameter : Int32?
-} derive(Eq, Show, ToJson)
+}
 pub fn SignatureInformation::new(String, @interop.Union2[String, MarkdownString]?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct SnippetString {
   value : String
-} derive(Eq, Show, ToJson)
+}
 pub fn SnippetString::appendChoice_with_options(Self, @interop.Any, Int32?) -> Self
 pub fn SnippetString::appendPlaceholder(Self, @interop.Any, Int32?) -> Self
 pub fn SnippetString::appendTabstop_with_options(Self, Int32?) -> Self
@@ -2806,14 +3104,16 @@ pub fn SnippetString::appendText(Self, String) -> Self
 pub fn SnippetString::appendVariable(Self, String, @interop.Any) -> Self
 pub fn SnippetString::new(String?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct SnippetTextEdit {
   range : Range
   snippet : SnippetString
-} derive(Eq, Show, ToJson)
+}
 pub fn SnippetTextEdit::insert(Position, @interop.Any) -> @interop.Any
 pub fn SnippetTextEdit::new(Range, @interop.Any) -> @interop.Any
 pub fn SnippetTextEdit::replace(Range, @interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct SourceBreakpoint {
   id : String
   enabled : Bool
@@ -2821,9 +3121,10 @@ pub struct SourceBreakpoint {
   hitCondition : String?
   logMessage : String?
   location : Location
-} derive(Eq, Show, ToJson)
+}
 pub fn SourceBreakpoint::new(Location, Bool?, String?, String?, String?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SourceControl {
   id : String
   label : String
@@ -2834,7 +3135,7 @@ pub(all) struct SourceControl {
   commitTemplate : String?
   acceptInputCommand : Command?
   statusBarCommands : Array[Command]?
-} derive(Eq, Show, ToJson)
+}
 pub fn SourceControl::createResourceGroup(Self, String, String) -> SourceControlResourceGroup
 pub fn SourceControl::dispose(Self) -> Unit
 pub fn SourceControl::getAcceptInputCommand(Self) -> Command?
@@ -2846,12 +3147,13 @@ pub fn SourceControl::setInputBox(Self, @interop.Any) -> Unit
 pub fn SourceControl::setQuickDiffProvider(Self, @interop.Any?) -> Unit
 pub fn SourceControl::setStatusBarCommands(Self, Array[Command]?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SourceControlInputBox {
   value : String
   placeholder : String
   visible : Bool
   enabled : Bool
-} derive(Eq, Show, ToJson)
+}
 pub fn SourceControlInputBox::getEnabled(@interop.Any) -> Bool
 pub fn SourceControlInputBox::getPlaceholder(@interop.Any) -> String
 pub fn SourceControlInputBox::getValue(@interop.Any) -> String
@@ -2861,48 +3163,55 @@ pub fn SourceControlInputBox::setPlaceholder(@interop.Any, String) -> Unit
 pub fn SourceControlInputBox::setValue(@interop.Any, String) -> Unit
 pub fn SourceControlInputBox::setVisible(@interop.Any, Bool) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SourceControlResourceDecorations {
   strikeThrough : Bool?
   faded : Bool?
   tooltip : String?
   light : SourceControlResourceThemableDecorations?
   dark : SourceControlResourceThemableDecorations?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SourceControlResourceGroup {
   id : String
   label : String
   hideWhenEmpty : Bool?
   resourceStates : Array[SourceControlResourceState]
-} derive(Eq, Show, ToJson)
+}
 pub fn SourceControlResourceGroup::dispose(Self) -> Unit
 pub fn SourceControlResourceGroup::getHideWhenEmpty(Self) -> Bool?
 pub fn SourceControlResourceGroup::getResourceStates(Self) -> @interop.Any
 pub fn SourceControlResourceGroup::setHideWhenEmpty(Self, Bool?) -> Unit
 pub fn SourceControlResourceGroup::setResourceStates(Self, @interop.Any) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SourceControlResourceState {
   resourceUri : Uri
   command : Command?
   decorations : SourceControlResourceDecorations?
   contextValue : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct SourceControlResourceThemableDecorations {
   iconPath : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct StatementCoverage {
   executionCount : Int32
   location : Location
-} derive(Eq, Show, ToJson)
+}
 pub fn StatementCoverage::new(@interop.Any, @interop.Any, @interop.Any?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum StatusBarAlignment {
   Left
   Right
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct StatusBarItem {
   id : String
   alignment : StatusBarAlignment
@@ -2913,7 +3222,7 @@ pub(all) struct StatusBarItem {
   mut backgroundColor : ThemeColor?
   mut command : String?
   mut accessibilityInformation : AccessibilityInformation?
-} derive(Eq, Show, ToJson)
+}
 pub fn StatusBarItem::dispose(Self) -> Unit
 pub fn StatusBarItem::hide(Self) -> Unit
 pub fn StatusBarItem::setBackgroundColor(Self, @interop.Any) -> Unit
@@ -2924,16 +3233,18 @@ pub fn StatusBarItem::setText(Self, String) -> Unit
 pub fn StatusBarItem::setTooltip(Self, String) -> Unit
 pub fn StatusBarItem::show(Self) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub struct SymbolInformation {
   name : String
   kind : SymbolKind
   tags : Array[SymbolTag]?
   location : Location
   containerName : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn SymbolInformation::new(String, SymbolKind, String, Location) -> Self
 pub fn SymbolInformation::new_with_range(String, SymbolKind, Range, Uri, String?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum SymbolKind {
   File
   Module
@@ -2961,19 +3272,22 @@ pub(all) enum SymbolKind {
   Event
   Operator
   TypeParameter
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum SymbolTag {
   Deprecated
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum SyntaxTokenType {
   Other
   Comment
   String
   RegEx
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct Tab {
   label : String
   group : TabGroup
@@ -2981,7 +3295,7 @@ pub(all) struct Tab {
   isDirty : Bool
   isPinned : Bool
   isPreview : Bool
-} derive(Eq, Show, ToJson)
+}
 pub fn Tab::getGroup(@interop.Any) -> @interop.Any
 pub fn Tab::getInput(@interop.Any) -> @interop.Any
 pub fn Tab::getIsActive(@interop.Any) -> Bool
@@ -2990,51 +3304,58 @@ pub fn Tab::getIsPinned(@interop.Any) -> Bool
 pub fn Tab::getIsPreview(@interop.Any) -> Bool
 pub fn Tab::getLabel(@interop.Any) -> String
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TabChangeEvent {
   opened : Array[Tab]
   closed : Array[Tab]
   changed : Array[Tab]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TabGroup {
   isActive : Bool
   viewColumn : ViewColumn
   activeTab : Tab?
   tabs : Array[Tab]
-} derive(Eq, Show, ToJson)
+}
 pub fn TabGroup::getActiveTab(@interop.Any) -> @interop.Any?
 pub fn TabGroup::getIsActive(@interop.Any) -> Bool
 pub fn TabGroup::getTabs(@interop.Any) -> @interop.Any
 pub fn TabGroup::getViewColumn(@interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TabGroupChangeEvent {
   opened : Array[TabGroup]
   closed : Array[TabGroup]
   changed : Array[TabGroup]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TabGroups {
   all : Array[TabGroup]
   activeTabGroup : TabGroup
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TabInputCustom {
   uri : Uri
   viewType : String
-} derive(Eq, Show, ToJson)
+}
 pub fn TabInputCustom::new(Uri, String) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TabInputNotebook {
   uri : Uri
   notebookType : String
-} derive(Eq, Show, ToJson)
+}
 pub fn TabInputNotebook::new(Uri, String) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TabInputNotebookDiff {
   original : Uri
   modified : Uri
   notebookType : String
-} derive(Eq, Show, ToJson)
+}
 pub fn TabInputNotebookDiff::new(Uri, Uri, String) -> @interop.Any
 
 #external
@@ -3042,24 +3363,28 @@ pub(all) type TabInputTerminal
 pub fn TabInputTerminal::new() -> Self
 pub impl Eq for TabInputTerminal
 pub impl Show for TabInputTerminal
-pub impl ToJson for TabInputTerminal
+pub impl @json.ToJson for TabInputTerminal
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TabInputText {
   uri : Uri
-} derive(Eq, Show, ToJson)
+}
 pub fn TabInputText::new(Uri) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TabInputTextDiff {
   original : Uri
   modified : Uri
-} derive(Eq, Show, ToJson)
+}
 pub fn TabInputTextDiff::new(Uri, Uri) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TabInputWebview {
   viewType : String
-} derive(Eq, Show, ToJson)
+}
 pub fn TabInputWebview::new(String) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct Task {
   definition : TaskDefinition
   scope : TaskScope?
@@ -3072,40 +3397,47 @@ pub struct Task {
   presentationOptions : TaskPresentationOptions?
   runOptions : RunOptions?
   problemMatchers : Array[String]?
-} derive(Eq, Show, ToJson)
+}
 pub fn Task::new(@interop.Any, @interop.Any, String, String, @interop.Any?, @interop.Any?) -> @interop.Any
 pub fn Task::new_simple(@interop.Any, String, String, @interop.Any?, @interop.Any?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TaskDefinition {
   taskType : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TaskEndEvent {
   execution : TaskExecution
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TaskExecution {
   task : Task
-} derive(Eq, Show, ToJson)
+}
 pub fn TaskExecution::getTask(Self) -> @interop.Any
 pub fn TaskExecution::terminate(Self) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TaskFilter {
   version : String?
   taskType : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TaskGroup {
   id : String
   label : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TaskPanelKind {
   Shared
   Dedicated
   New
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TaskPresentationOptions {
   reveal : TaskRevealKind?
   echo : Bool?
@@ -3115,17 +3447,19 @@ pub(all) struct TaskPresentationOptions {
   clear : Bool?
   group : String?
   close : Bool?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TaskProcessEndEvent {
   execution : TaskExecution
   exitCode : Int32?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TaskProcessStartEvent {
   execution : TaskExecution
   processId : Int32
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct TaskProvider {
   provideTasks : (CancellationToken) -> @interop.Union2[Array[Task], Thenable[Array[Task]]]
@@ -3135,22 +3469,25 @@ pub fn TaskProvider::provideTasks(Self, CancellationToken) -> @interop.Any
 pub fn TaskProvider::resolveTask(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for TaskProvider
 pub impl Show for TaskProvider
-pub impl ToJson for TaskProvider
+pub impl @json.ToJson for TaskProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TaskRevealKind {
   Always
   Silent
   Never
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TaskScope {
   Global
   Workspace
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TaskStartEvent {
   execution : TaskExecution
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct Tasks {
   registerTaskProvider : (String, TaskProvider) -> Disposable
@@ -3163,30 +3500,35 @@ pub(all) struct Tasks {
   onDidEndTaskProcess : Event[TaskProcessEndEvent]
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TelemetryLogger {
   logLevel : LogLevel
-} derive(Eq, Show, ToJson)
+}
 pub fn TelemetryLogger::dispose(Self) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TelemetryLoggerOptions {
   ignoreBuiltInCommonProperties : Bool?
   ignoreUnhandledErrors : Bool?
   additionalCommonProperties : Map[String, @interop.Any]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TelemetrySender {
-} derive(Eq, Show, ToJson)
+}
 pub fn TelemetrySender::flush(Self) -> @interop.Any
 pub fn TelemetrySender::sendErrorData(Self, @interop.Any, @interop.Any?) -> Unit
 pub fn TelemetrySender::sendErrorData_with_options(Self, Error, @interop.Any?) -> Unit
 pub fn TelemetrySender::sendEventData(Self, String, @interop.Any?) -> Unit
 pub fn TelemetrySender::sendEventData_with_options(Self, String, @interop.Any?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TelemetryTrustedValue {
   value : String
-} derive(Eq, Show, ToJson)
+}
 pub fn TelemetryTrustedValue::new(@interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct Terminal {
   name : String
   processId : Int32?
@@ -3194,7 +3536,7 @@ pub(all) struct Terminal {
   exitStatus : TerminalExitStatus?
   state : TerminalState?
   shellIntegration : TerminalShellIntegration?
-} derive(Eq, Show, ToJson)
+}
 pub fn Terminal::dispose(Self) -> Unit
 pub fn Terminal::getExitStatus(Self) -> @interop.Any
 pub fn Terminal::getProcessId(Self) -> @interop.Any
@@ -3203,40 +3545,46 @@ pub fn Terminal::hide(Self) -> Unit
 pub fn Terminal::sendText_with_options(Self, String, Bool?) -> Unit
 pub fn Terminal::show_with_options(Self, Bool?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalDimensions {
   columns : Int32
   rows : Int32
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalEditorLocationOptions {
   viewColumn : ViewColumn
   preserveFocus : Bool?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TerminalExitReason {
   Unknown
   Shutdown
   Process
   User
   Extension
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalExitStatus {
   code : Int32?
   reason : TerminalExitReason
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TerminalLink {
   mut startIndex : Int32
   mut length : Int32
   mut tooltip : String?
-} derive(Eq, Show, ToJson)
+}
 pub fn TerminalLink::new(Int32, Int32, String?) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalLinkContext {
   mut line : String
   mut terminal : Terminal
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct TerminalLinkProvider {
   provideTerminalLinks : (TerminalLinkContext, CancellationToken) -> @interop.Union2[Array[TerminalLink], Thenable[Array[TerminalLink]]]
@@ -3246,13 +3594,15 @@ pub fn TerminalLinkProvider::handleTerminalLink(Self, @interop.Any) -> @interop.
 pub fn TerminalLinkProvider::provideTerminalLinks(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for TerminalLinkProvider
 pub impl Show for TerminalLinkProvider
-pub impl ToJson for TerminalLinkProvider
+pub impl @json.ToJson for TerminalLinkProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TerminalLocation {
   Panel
   Editor
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalOptions {
   mut name : String?
   mut shellPath : String?
@@ -3267,11 +3617,12 @@ pub(all) struct TerminalOptions {
   mut color : ThemeColor?
   mut message : String?
   mut shellIntegrationNonce : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TerminalProfile {
   options : TerminalOptions
-} derive(Eq, Show, ToJson)
+}
 pub fn TerminalProfile::new(@interop.Any) -> @interop.Any
 
 pub(all) struct TerminalProfileProvider {
@@ -3280,64 +3631,74 @@ pub(all) struct TerminalProfileProvider {
 pub fn TerminalProfileProvider::provideTerminalProfile(Self, CancellationToken) -> @interop.Any
 pub impl Eq for TerminalProfileProvider
 pub impl Show for TerminalProfileProvider
-pub impl ToJson for TerminalProfileProvider
+pub impl @json.ToJson for TerminalProfileProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalShellExecution {
   commandLine : TerminalShellExecutionCommandLine
   cwd : Uri?
-} derive(Eq, Show, ToJson)
+}
 pub fn TerminalShellExecution::read(Self) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalShellExecutionCommandLine {
   value : String
   isTrusted : Bool
   confidence : TerminalShellExecutionCommandLineConfidence
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TerminalShellExecutionCommandLineConfidence {
   Low
   Medium
   High
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalShellExecutionEndEvent {
   terminal : Terminal
   shellIntegration : TerminalShellIntegration
   execution : TerminalShellExecution
   exitCode : Int32?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalShellExecutionStartEvent {
   terminal : Terminal
   shellIntegration : TerminalShellIntegration
   execution : TerminalShellExecution
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalShellIntegration {
   cwd : Uri?
-} derive(Eq, Show, ToJson)
+}
 pub fn TerminalShellIntegration::executeCommand(Self, String) -> TerminalShellExecution
 pub fn TerminalShellIntegration::executeCommand_with_args(Self, String, Array[String]) -> TerminalShellExecution
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalShellIntegrationChangeEvent {
   terminal : Terminal
   shellIntegration : TerminalShellIntegration?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalSplitLocationOptions {
   parentTerminal : Terminal
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TerminalState {
   isInteractedWith : Bool
   shell : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TestController {
   id : String
   mut label : String
   items : TestItemCollection
-} derive(Eq, Show, ToJson)
+}
 pub fn TestController::createTestItem_with_options(Self, String, String, Uri?) -> TestItem
 pub fn TestController::dispose(Self) -> Unit
 pub fn TestController::getLabel(Self) -> String
@@ -3348,12 +3709,14 @@ pub fn TestController::setLabel(Self, String) -> Unit
 pub fn TestController::setRefreshHandler(Self, @interop.Any?) -> Unit
 pub fn TestController::setResolveHandler(Self, @interop.Any?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TestCoverageCount {
   mut covered : Int32
   mut total : Int32
-} derive(Eq, Show, ToJson)
+}
 pub fn TestCoverageCount::new(Int32, Int32) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TestItem {
   id : String
   uri : Uri?
@@ -3367,7 +3730,7 @@ pub(all) struct TestItem {
   mut sortText : String?
   mut range : Range?
   mut error : @interop.Union2[String, MarkdownString]?
-} derive(Eq, Show, ToJson)
+}
 pub fn TestItem::getBusy(@interop.Any) -> Bool
 pub fn TestItem::getCanResolveChildren(@interop.Any) -> Bool
 pub fn TestItem::getDescription(@interop.Any) -> String?
@@ -3385,14 +3748,16 @@ pub fn TestItem::setRange(@interop.Any, Range?) -> Unit
 pub fn TestItem::setSortText(@interop.Any, String?) -> Unit
 pub fn TestItem::setTags(@interop.Any, @interop.Any) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TestItemCollection {
   size : Int32
-} derive(Eq, Show, ToJson)
+}
 pub fn TestItemCollection::add(Self, TestItem) -> Unit
 pub fn TestItemCollection::delete(Self, String) -> Unit
 pub fn TestItemCollection::get(Self, String) -> TestItem?
 pub fn TestItemCollection::replace(Self, @interop.Any) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TestMessage {
   mut message : @interop.Union2[String, MarkdownString]
   mut expectedOutput : String?
@@ -3400,23 +3765,25 @@ pub struct TestMessage {
   mut location : Location?
   mut contextValue : String?
   mut stackTrace : Array[TestMessageStackFrame]?
-} derive(Eq, Show, ToJson)
+}
 pub fn TestMessage::diff(@interop.Any, String, String) -> @interop.Any
 pub fn TestMessage::new(@interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TestMessageStackFrame {
   mut uri : Uri?
   mut position : Position?
   mut label : String
-} derive(Eq, Show, ToJson)
+}
 pub fn TestMessageStackFrame::new(String, Uri?, Position?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TestRun {
   name : String?
   token : CancellationToken
   isPersisted : Bool
   onDidDispose : Event[Unit]
-} derive(Eq, Show, ToJson)
+}
 pub fn TestRun::addCoverage(Self, FileCoverage) -> Unit
 pub fn TestRun::appendOutput_with_options(Self, String, Location?, TestItem?) -> Unit
 pub fn TestRun::end(Self) -> Unit
@@ -3425,13 +3792,14 @@ pub fn TestRun::passed_with_options(Self, TestItem, Int32?) -> Unit
 pub fn TestRun::skipped(Self, TestItem) -> Unit
 pub fn TestRun::started(Self, TestItem) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TestRunProfile {
   mut label : String
   kind : TestRunProfileKind
   mut isDefault : Bool
   onDidChangeDefault : Event[Bool]
   mut supportsContinuousRun : Bool
-} derive(Eq, Show, ToJson)
+}
 pub fn TestRunProfile::dispose(Self) -> Unit
 pub fn TestRunProfile::getIsDefault(Self) -> Bool
 pub fn TestRunProfile::getLabel(Self) -> String
@@ -3442,30 +3810,34 @@ pub fn TestRunProfile::setLabel(Self, String) -> Unit
 pub fn TestRunProfile::setSupportsContinuousRun(Self, Bool) -> Unit
 pub fn TestRunProfile::setTag(Self, @interop.Any?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TestRunProfileKind {
   Run
   Debug
   Coverage
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TestRunRequest {
   include : Array[TestItem]?
   exclude : Array[TestItem]?
   profile : TestRunProfile?
   continuous : Bool?
   preserveFocus : Bool
-} derive(Eq, Show, ToJson)
+}
 pub fn TestRunRequest::new(@interop.Any?, @interop.Any?, @interop.Any?, Bool?, Bool?) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TestTag {
   id : String
-} derive(Eq, Show, ToJson)
+}
 pub fn TestTag::new(String) -> Self
 
 pub(all) struct Tests {
   createTestController : (String, String) -> TestController
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextDocument {
   uri : Uri
   fileName : String
@@ -3477,7 +3849,7 @@ pub(all) struct TextDocument {
   isClosed : Bool
   eol : EndOfLine
   lineCount : Int32
-} derive(Eq, Show, ToJson)
+}
 pub fn TextDocument::getText_with_options(Self, Range?) -> String
 pub fn TextDocument::getWordRangeAtPosition(Self, Position, @interop.Any?) -> Range?
 pub fn TextDocument::lineAt(Self, Int32) -> TextLine
@@ -3488,59 +3860,68 @@ pub fn TextDocument::save(Self) -> @interop.Any
 pub fn TextDocument::validatePosition(Self, Position) -> Position
 pub fn TextDocument::validateRange(Self, Range) -> Range
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextDocumentChangeEvent {
   document : TextDocument
   contentChanges : Array[TextDocumentContentChangeEvent]
   reason : TextDocumentChangeReason?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TextDocumentChangeReason {
   Undo
   Redo
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextDocumentContentChangeEvent {
   range : Range
   rangeOffset : Int32
   rangeLength : Int32
   text : String
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextDocumentContentProvider {
   onDidChange : Event[Uri]?
-} derive(Eq, Show, ToJson)
+}
 pub fn TextDocumentContentProvider::provideTextDocumentContent(Self, Uri, CancellationToken) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TextDocumentSaveReason {
   Manual
   AfterDelay
   FocusOut
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextDocumentShowOptions {
   mut viewColumn : ViewColumn?
   mut preserveFocus : Bool?
   mut preview : Bool?
   mut selection : Range?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextDocumentWillSaveEvent {
   document : TextDocument
   reason : TextDocumentSaveReason
-} derive(Eq, Show, ToJson)
+}
 pub fn TextDocumentWillSaveEvent::waitUntil_for_Any(Self, Thenable[@interop.Any]) -> Unit
 pub fn TextDocumentWillSaveEvent::waitUntil_for_TextEdit(Self, Thenable[Array[TextEdit]]) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TextEdit {
   range : Range
   newText : String
-} derive(Eq, Show, ToJson)
+}
 pub fn TextEdit::delete(Range) -> @interop.Any
 pub fn TextEdit::insert(Position, String) -> @interop.Any
 pub fn TextEdit::new(Range, String) -> Self
 pub fn TextEdit::replace(Range, String) -> @interop.Any
 pub fn TextEdit::setEndOfLine(@interop.Any) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextEditor {
   document : TextDocument
   mut selection : Selection
@@ -3548,7 +3929,7 @@ pub(all) struct TextEditor {
   visibleRanges : Array[Range]
   mut options : TextEditorOptions
   viewColumn : ViewColumn?
-} derive(Eq, Show, ToJson)
+}
 pub fn TextEditor::edit(Self, @interop.Any, @interop.Any?) -> @interop.Any
 pub fn TextEditor::hide(Self) -> Unit
 pub fn TextEditor::insertSnippet(Self, @interop.Any, @interop.Any?, @interop.Any?) -> @interop.Any
@@ -3556,6 +3937,7 @@ pub fn TextEditor::revealRange_with_options(Self, Range, TextEditorRevealType?) 
 pub fn TextEditor::setDecorations(Self, @interop.Any, @interop.Any) -> Unit
 pub fn TextEditor::show_with_options(Self, ViewColumn?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TextEditorCursorStyle {
   Line
   Block
@@ -3563,11 +3945,12 @@ pub(all) enum TextEditorCursorStyle {
   LineThin
   BlockOutline
   UnderlineThin
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextEditorDecorationType {
   key : String
-} derive(Eq, Show, ToJson)
+}
 pub fn TextEditorDecorationType::dispose(Self) -> Unit
 
 #external
@@ -3580,26 +3963,29 @@ pub fn TextEditorEdit::replaceSelection(Self, @interop.Any, String) -> Unit
 pub fn TextEditorEdit::setEndOfLine(Self, EndOfLine) -> Unit
 pub impl Eq for TextEditorEdit
 pub impl Show for TextEditorEdit
-pub impl ToJson for TextEditorEdit
+pub impl @json.ToJson for TextEditorEdit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TextEditorLineNumbersStyle {
   Off
   On
   Relative
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextEditorOptions {
   mut tabSize : @interop.Union2[Int32, String]?
   mut indentSize : @interop.Union2[Int32, String]?
   mut insertSpaces : @interop.Union2[Bool, String]?
   mut cursorStyle : TextEditorCursorStyle?
   mut lineNumbers : TextEditorLineNumbersStyle?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextEditorOptionsChangeEvent {
   textEditor : TextEditor
   options : TextEditorOptions
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) enum TextEditorRevealType {
   Default
@@ -3608,27 +3994,31 @@ pub(all) enum TextEditorRevealType {
   AtTop
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextEditorSelectionChangeEvent {
   textEditor : TextEditor
   selections : Array[Selection]
   kind : TextEditorSelectionChangeKind?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TextEditorSelectionChangeKind {
   Keyboard
   Mouse
   Command
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextEditorViewColumnChangeEvent {
   textEditor : TextEditor
   viewColumn : ViewColumn
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TextEditorVisibleRangesChangeEvent {
   textEditor : TextEditor
   visibleRanges : Array[Range]
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct TextLine {
   lineNumber : Int32
@@ -3639,6 +4029,7 @@ pub(all) struct TextLine {
   isEmptyOrWhitespace : Bool
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ThemableDecorationAttachmentRenderOptions {
   mut contentText : String?
   mut contentIconPath : String?
@@ -3652,13 +4043,15 @@ pub(all) struct ThemableDecorationAttachmentRenderOptions {
   mut margin : String?
   mut width : String?
   mut height : String?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ThemableDecorationInstanceRenderOptions {
   before : ThemableDecorationAttachmentRenderOptions?
   after : ThemableDecorationAttachmentRenderOptions?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ThemableDecorationRenderOptions {
   mut backgroundColor : String?
   mut outline : String?
@@ -3682,28 +4075,31 @@ pub(all) struct ThemableDecorationRenderOptions {
   mut overviewRulerColor : String?
   mut before : ThemableDecorationAttachmentRenderOptions?
   mut after : ThemableDecorationAttachmentRenderOptions?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ThemeColor {
   id : String
-} derive(Eq, Show, ToJson)
+}
 pub fn ThemeColor::new(String) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct ThemeIcon {
   id : String
   color : ThemeColor?
-} derive(Eq, Show, ToJson)
+}
 pub fn ThemeIcon::new(String, ThemeColor?) -> Self
 
 #external
 pub(all) type Thenable[T]
 pub impl[T] Eq for Thenable[T]
 pub impl[T] Show for Thenable[T]
-pub impl[T] ToJson for Thenable[T]
+pub impl[T] @json.ToJson for Thenable[T]
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TreeCheckboxChangeEvent {
   items : Array[TreeItem]
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct TreeDataProvider[T] {
   onDidChangeTreeData : Event[@interop.Union2[T, Array[T]]?]
@@ -3718,13 +4114,15 @@ pub fn TreeDataProvider::getTreeItem(Self[@interop.Any], @interop.Any) -> @inter
 pub fn TreeDataProvider::resolveTreeItem(Self[@interop.Any], @interop.Any, @interop.Any, CancellationToken) -> @interop.Any
 pub impl[T] Eq for TreeDataProvider[T]
 pub impl[T] Show for TreeDataProvider[T]
-pub impl[T] ToJson for TreeDataProvider[T]
+pub impl[T] @json.ToJson for TreeDataProvider[T]
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TreeDragAndDropController {
   dropMimeTypes : Array[String]
   dragMimeTypes : Array[String]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TreeItem {
   label : String
   id : String?
@@ -3737,7 +4135,7 @@ pub struct TreeItem {
   accessibilityInformation : AccessibilityInformation?
   checkboxState : TreeItemCheckboxState?
   resourceUri : Uri?
-} derive(Eq, Show, ToJson)
+}
 pub fn TreeItem::new(String, @interop.Any?) -> @interop.Any
 pub fn TreeItem::new_with_uri(Uri, @interop.Any?) -> @interop.Any
 pub fn TreeItem::setCollapsibleState(@interop.Any, @interop.Any) -> Unit
@@ -3748,22 +4146,26 @@ pub fn TreeItem::setIconPath(@interop.Any, @interop.Any) -> Unit
 pub fn TreeItem::setResourceUri(@interop.Any, Uri) -> Unit
 pub fn TreeItem::setTooltip(@interop.Any, String) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TreeItemCheckboxState {
   Unchecked
   Checked
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum TreeItemCollapsibleState {
   None
   Collapsed
   Expanded
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TreeItemLabel {
   label : String
   highlights : Array[Array[Int32]]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TreeView {
   mut title : String?
   mut description : String?
@@ -3771,7 +4173,7 @@ pub(all) struct TreeView {
   mut message : String?
   visible : Bool
   selection : Array[@interop.Any]
-} derive(Eq, Show, ToJson)
+}
 pub fn TreeView::getDescription(@interop.Any) -> String?
 pub fn TreeView::getMessage(@interop.Any) -> String?
 pub fn TreeView::getTitle(@interop.Any) -> String?
@@ -3779,25 +4181,29 @@ pub fn TreeView::setDescription(@interop.Any, String?) -> Unit
 pub fn TreeView::setMessage(@interop.Any, String?) -> Unit
 pub fn TreeView::setTitle(@interop.Any, String?) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TreeViewExpansionEvent {
   element : TreeItem
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TreeViewOptions {
   treeDataProvider : TreeDataProvider[@interop.Any]?
   showCollapseAll : Bool?
   canSelectMany : Bool?
   dragAndDropController : TreeDragAndDropController?
   manageCheckboxStateManually : Bool?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TreeViewSelectionChangeEvent {
   selection : Array[TreeItem]
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct TreeViewVisibilityChangeEvent {
   visible : Bool
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct TypeDefinitionProvider {
   provideTypeDefinition : (TextDocument, Position, CancellationToken) -> @interop.Union2[@interop.Union2[@interop.Union2[Location, Array[Location]], Array[LocationLink]], Thenable[@interop.Union2[@interop.Union2[Location, Array[Location]], Array[LocationLink]]]]
@@ -3805,8 +4211,9 @@ pub(all) struct TypeDefinitionProvider {
 pub fn TypeDefinitionProvider::provideTypeDefinition(Self, TextDocument, Position, CancellationToken) -> @interop.Any
 pub impl Eq for TypeDefinitionProvider
 pub impl Show for TypeDefinitionProvider
-pub impl ToJson for TypeDefinitionProvider
+pub impl @json.ToJson for TypeDefinitionProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub struct TypeHierarchyItem {
   name : String
   kind : SymbolKind
@@ -3816,7 +4223,7 @@ pub struct TypeHierarchyItem {
   range : Range
   selectionRange : Range
   data : @interop.Any?
-} derive(Eq, Show, ToJson)
+}
 pub fn TypeHierarchyItem::new(SymbolKind, String, String, Uri, Range, Range) -> Self
 
 pub(all) struct TypeHierarchyProvider {
@@ -3829,13 +4236,14 @@ pub fn TypeHierarchyProvider::provideTypeHierarchySubtypes(Self, @interop.Any, C
 pub fn TypeHierarchyProvider::provideTypeHierarchySupertypes(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for TypeHierarchyProvider
 pub impl Show for TypeHierarchyProvider
-pub impl ToJson for TypeHierarchyProvider
+pub impl @json.ToJson for TypeHierarchyProvider
 
 pub(all) enum UIKind {
   Desktop
   Web
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub struct Uri {
   scheme : String
   authority : String
@@ -3843,7 +4251,7 @@ pub struct Uri {
   query : String
   fragment : String
   fsPath : String
-} derive(Eq, Show, ToJson)
+}
 pub fn Uri::file(String) -> Self
 pub fn Uri::from(UriComponents) -> Self
 pub fn Uri::joinPath(Self, Array[String]) -> Self
@@ -3852,24 +4260,27 @@ pub fn Uri::toJSON(Self) -> @interop.Any
 pub fn Uri::toString_with_options(Self, Bool?) -> String
 pub fn Uri::with_(Self, @interop.Any) -> Self
 
+#derive(Eq, Show, @json.ToJson)
 pub struct UriComponents {
   scheme : String
   authority : String?
   path : String?
   query : String?
   fragment : String?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct UriHandler {
   handleUri : (Uri) -> @interop.Union2[Unit, Thenable[Unit]]
 }
 pub fn UriHandler::handleUri(Self, Uri) -> @interop.Any
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct ViewBadge {
   tooltip : String
   value : Int32
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) enum ViewColumn {
   Active
   Beside
@@ -3882,7 +4293,7 @@ pub(all) enum ViewColumn {
   Seven
   Eight
   Nine
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct Vscode {
   version : String
@@ -3903,11 +4314,12 @@ pub(all) struct Vscode {
   lm : Lm
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct Webview {
   mut options : WebviewOptions
   mut html : String
   cspSource : String
-} derive(Eq, Show, ToJson)
+}
 pub fn Webview::asWebviewUri(Self, Uri) -> Uri
 pub fn Webview::getCspSource(Self) -> String
 pub fn Webview::getHtml(Self) -> String
@@ -3916,14 +4328,16 @@ pub fn Webview::postMessage(Self, @interop.Any) -> @interop.Any
 pub fn Webview::setHtml(Self, String) -> Unit
 pub fn Webview::setOptions(Self, @interop.Any) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WebviewOptions {
   enableScripts : Bool?
   enableForms : Bool?
   enableCommandUris : Bool?
   localResourceRoots : Array[Uri]?
   portMapping : Array[WebviewPortMapping]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WebviewPanel {
   viewType : String
   mut title : String
@@ -3933,7 +4347,7 @@ pub(all) struct WebviewPanel {
   active : Bool
   visible : Bool
   viewColumn : ViewColumn?
-} derive(Eq, Show, ToJson)
+}
 pub fn WebviewPanel::dispose(Self) -> @interop.Any
 pub fn WebviewPanel::getActive(Self) -> Bool
 pub fn WebviewPanel::getTitle(Self) -> String
@@ -3944,27 +4358,31 @@ pub fn WebviewPanel::reveal_with_options(Self, ViewColumn?, Bool?) -> Unit
 pub fn WebviewPanel::setIconPath(Self, @interop.Any) -> Unit
 pub fn WebviewPanel::setTitle(Self, String) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WebviewPanelOnDidChangeViewStateEvent {
   webviewPanel : WebviewPanel
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WebviewPanelOptions {
   enableFindWidget : Bool?
   retainContextWhenHidden : Bool?
-} derive(Eq, Show, ToJson)
+}
 
 #external
 pub(all) type WebviewPanelSerializer
 pub fn WebviewPanelSerializer::deserializeWebviewPanel(Self, WebviewPanel, @interop.Any) -> @interop.Any
 pub impl Eq for WebviewPanelSerializer
 pub impl Show for WebviewPanelSerializer
-pub impl ToJson for WebviewPanelSerializer
+pub impl @json.ToJson for WebviewPanelSerializer
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WebviewPortMapping {
   webviewPort : Int32
   extensionHostPort : Int32
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WebviewView {
   viewType : String
   webview : Webview
@@ -3972,7 +4390,7 @@ pub(all) struct WebviewView {
   mut description : String?
   mut badge : ViewBadge?
   visible : Bool
-} derive(Eq, Show, ToJson)
+}
 pub fn WebviewView::getDescription(Self) -> String?
 pub fn WebviewView::getTitle(Self) -> String?
 pub fn WebviewView::getViewType(Self) -> String
@@ -3987,11 +4405,12 @@ pub(all) struct WebviewViewProvider {
 pub fn WebviewViewProvider::resolveWebviewView(Self, WebviewView, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for WebviewViewProvider
 pub impl Show for WebviewViewProvider
-pub impl ToJson for WebviewViewProvider
+pub impl @json.ToJson for WebviewViewProvider
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WebviewViewResolveContext {
   state : @interop.Any?
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct Window {
   tabGroups : TabGroups
@@ -4059,10 +4478,11 @@ pub(all) struct Window {
   registerFileDecorationProvider : (FileDecorationProvider) -> Disposable
 }
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WindowState {
   focused : Bool
   active : Bool
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct Workspace {
   fs : FileSystem
@@ -4122,8 +4542,9 @@ pub fn WorkspaceConfiguration::inspect(Self, String) -> WorkspaceConfigurationIn
 pub fn WorkspaceConfiguration::update(Self, String, @interop.Any, @interop.Union2[ConfigurationTarget, Bool]?, Bool?) -> Thenable[Unit]
 pub impl Eq for WorkspaceConfiguration
 pub impl Show for WorkspaceConfiguration
-pub impl ToJson for WorkspaceConfiguration
+pub impl @json.ToJson for WorkspaceConfiguration
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WorkspaceConfigurationInspectResult[T] {
   key : String
   defaultValue : T?
@@ -4135,11 +4556,12 @@ pub(all) struct WorkspaceConfigurationInspectResult[T] {
   workspaceLanguageValue : T?
   workspaceFolderLanguageValue : T?
   languageIds : Array[String]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub struct WorkspaceEdit {
   size : Int32
-} derive(Eq, Show, ToJson)
+}
 pub fn WorkspaceEdit::createFile(Self, Uri, @interop.Any?, @interop.Any?) -> Unit
 pub fn WorkspaceEdit::deleteFile(Self, Uri, @interop.Any?, @interop.Any?) -> Unit
 pub fn WorkspaceEdit::delete_with_options(Self, Uri, Range, WorkspaceEditEntryMetadata?) -> Unit
@@ -4153,32 +4575,37 @@ pub fn WorkspaceEdit::replace(Self, Uri, Range, String, @interop.Any?) -> Unit
 pub fn WorkspaceEdit::set(Self, Uri, @interop.Any) -> Unit
 pub fn WorkspaceEdit::set_with_metadata(Self, Uri, @interop.Any) -> Unit
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WorkspaceEditEntryMetadata {
   needsConfirmation : Bool
   label : String
   description : String?
   iconPath : @interop.Union3[Uri, LightDarkIconPath, ThemeIcon]?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WorkspaceEditMetadata {
   isRefactoring : Bool?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WorkspaceFolder {
   uri : Uri
   name : String
   index : Int32
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WorkspaceFolderPickOptions {
   placeHolder : String?
   ignoreFocusOut : Bool?
-} derive(Eq, Show, ToJson)
+}
 
+#derive(Eq, Show, @json.ToJson)
 pub(all) struct WorkspaceFoldersChangeEvent {
   added : Array[WorkspaceFolder]
   removed : Array[WorkspaceFolder]
-} derive(Eq, Show, ToJson)
+}
 
 pub(all) struct WorkspaceSymbolProvider {
   provideWorkspaceSymbols : (String, CancellationToken) -> @interop.Union2[Array[SymbolInformation], Thenable[Array[SymbolInformation]]]
@@ -4188,7 +4615,7 @@ pub fn WorkspaceSymbolProvider::provideWorkspaceSymbols(Self, String, Cancellati
 pub fn WorkspaceSymbolProvider::resolveWorkspaceSymbol(Self, @interop.Any, CancellationToken) -> @interop.Any
 pub impl Eq for WorkspaceSymbolProvider
 pub impl Show for WorkspaceSymbolProvider
-pub impl ToJson for WorkspaceSymbolProvider
+pub impl @json.ToJson for WorkspaceSymbolProvider
 
 // Type aliases
 pub using @interop {type Any}
